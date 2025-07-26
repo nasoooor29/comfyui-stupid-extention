@@ -1,15 +1,22 @@
 import hashlib
 import csv
+import os
 
 class LoraToPathPP:
+    NAME = "Lora To Path ++"
     csv_content = []
     def __init__(self):
         # Load the CSV content from the file
         try:
-            with open(r"G:\h\ai\comfy\custom_nodes\comfyui-stupid-extention\lora_sorted.csv", "r", encoding="utf-8") as file:
+            # Get the directory of the current file and navigate to the data directory
+            current_dir = os.path.dirname(os.path.abspath(__file__))
+            parent_dir = os.path.dirname(current_dir)
+            csv_file_path = os.path.join(parent_dir, "data", "lora_sorted.csv")
+            
+            with open(csv_file_path, "r", encoding="utf-8") as file:
                 self.csv_content = file.readlines()
         except FileNotFoundError:
-            print("CSV file not found. Please ensure 'lora.csv' exists in the current directory.")
+            print("CSV file not found. Please ensure 'lora_sorted.csv' exists in the data directory.")
             self.csv_content = []
         except Exception as e:
             print(f"An error occurred while reading the CSV file: {e}")

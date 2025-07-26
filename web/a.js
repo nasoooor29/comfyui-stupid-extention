@@ -1,5 +1,7 @@
-import { app } from "../../../web/scripts/app.js";
-import { ComfyWidgets } from "../../../web/scripts/widgets.js";
-import { api } from "../../../web/scripts/api.js";
-
-
+import { app } from "../../scripts/app.js";
+app.registerExtension({
+  name: "comfyui-stupid-extension",
+  async setup() {
+    console.log("comfyui-stupid-extension loaded");
+  },
+});

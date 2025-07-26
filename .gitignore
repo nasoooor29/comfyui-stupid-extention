@@ -1,9 +1,10 @@
 .history
 *.csv
-*.txt
+# *.txt
 
 __pycache__/
 *.pyc
 *.pyo
 # ignore Jupyter Notebook checkpoints
 .ipynb_checkpoints/
+node_modules/
