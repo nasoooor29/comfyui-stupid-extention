@@ -42,16 +42,18 @@ type WildcardConfig = {
 type WidgetOptions = {
   wildcards: string[];
   onChange?: (config: WildcardConfig) => void;
+  onDelete?: () => void;
 };
 
 export function createSingleWildcardWidget({
   wildcards,
   onChange,
+  onDelete,
 }: WidgetOptions): HTMLDivElement {
   const container = document.createElement("div");
   container.style.display = "flex";
   container.style.gap = "6px";
-  container.style.padding = "4px";
+  // container.style.padding = "4px";
 
   const state: WildcardConfig = {
     wildcard: wildcards[0] || "",
@@ -115,9 +117,26 @@ export function createSingleWildcardWidget({
     emitChange();
   };
 
+  // Delete Button
+  const deleteButton = document.createElement("button");
+  deleteButton.textContent = "×";
+  deleteButton.style.backgroundColor = "#dc3545";
+  deleteButton.style.color = "white";
+  deleteButton.style.border = "none";
+  deleteButton.style.borderRadius = "3px";
+  deleteButton.style.cursor = "pointer";
+  deleteButton.style.padding = "4px 8px";
+  deleteButton.style.fontSize = "14px";
+  deleteButton.style.fontWeight = "bold";
+  deleteButton.title = "Delete wildcard";
+  deleteButton.onclick = () => {
+    onDelete?.();
+  };
+
   container.appendChild(modeSelect);
   container.appendChild(wildcardSelect);
   container.appendChild(positionSelect);
+  container.appendChild(deleteButton);
 
   return container;
 }
@@ -148,26 +167,74 @@ const myNodes: MyCustomNode[] = [
           onNodeCreated.call(this);
         }
 
-        // // ts ignore
-        // // @ts-ignore
-        // this.addDOMWidget(
-        //   "text",
-        //   "Input Field",
-        //   "Input Field",
-        //   (value: string) => {
-        //     // Handle the input field value
-        //     console.log("Input field value:", value);
-        //   }
-        // );
         // Add custom styling
-
         this.color = "#4a90e2";
         this.bgcolor = "#2c3e50";
-        const btnCB = async () => {
-          const response = await api.fetchApi(`/stupid/v2`);
-          const responseText = await response.text();
+
+        // Store wildcard widgets for management
+        // @ts-ignore
+        this.wildcardWidgets = [];
+        // @ts-ignore
+        this.availablePaths = [];
+
+        // Fetch available paths
+        try {
+          const response = await api.fetchApi(`/stupid/get_paths3`);
+          const responseData: { paths: string[] } = await response.json();
+          // @ts-ignore
+          this.availablePaths = responseData.paths || [];
+        } catch (error) {
+          console.error("Failed to fetch paths:", error);
+          // @ts-ignore
+          this.availablePaths = [];
+        }
+
+        const addWildcardWidget = () => {
+          const widgetId = `wildcard_${Date.now()}_${Math.random()
+            .toString(36)
+            .substr(2, 9)}`;
+
+          const wildcardWidget = createSingleWildcardWidget({
+            // @ts-ignore
+            wildcards: this.availablePaths,
+            onChange: (config) => {
+              console.log("Wildcard config changed:", config);
+            },
+            onDelete: () => {
+              // Find and remove the widget from the node
+              // @ts-ignore
+              const widgetToRemove = this.wildcardWidgets.find(
+                (w: any) => w.id === widgetId
+              );
+
+              if (widgetToRemove && widgetToRemove.widget) {
+                this.removeWidget(widgetToRemove.widget);
+
+                // Also remove from our tracking array
+                // @ts-ignore
+                this.wildcardWidgets = this.wildcardWidgets.filter(
+                  (w: any) => w.id !== widgetId
+                );
+
+                // this.setDirtyCanvas(true, true);
+              }
+            },
+          });
+
+          // @ts-ignore
+          const widget = this.addDOMWidget(
+            widgetId,
+            "Wildcard",
+            wildcardWidget
+          );
+
+          // @ts-ignore
+          this.wildcardWidgets.push({ id: widgetId, widget });
+          // this.setDirtyCanvas(true, true);
         };
-        this.addWidget("button", "Add Field", "", btnCB);
+
+        // Add Wildcard button
+        this.addWidget("button", "Add Wildcard", "", addWildcardWidget);
       };
     },
     onNodeCreated: (node, app) => {
@@ -175,24 +242,8 @@ const myNodes: MyCustomNode[] = [
       console.log("SimpleTextProcessor node created");
     },
     loadedGraphNode: async (node, app) => {
+      // @ts-ignore
       window.stupidNode = node; // For debugging purposes
-      const response = await api.fetchApi(`/stupid/get_paths3`);
-      const responseText: { paths: string[] } = await response.json();
-      console.log("Response from /stupid/v2:", responseText);
-      responseText["paths"].forEach((path) => {
-        // @ts-ignore
-        node.addDOMWidget(
-          path,
-          "Path Widget",
-          createSingleWildcardWidget({
-            wildcards: responseText.paths,
-            onChange: (newWildcards) => {
-              // Handle the change event
-              console.log("New wildcards:", newWildcards);
-            },
-          })
-        );
-      });
       console.log("stupid node loaded from graph", node);
       console.log("SimpleTextProcessor node loaded from graph");
     },
