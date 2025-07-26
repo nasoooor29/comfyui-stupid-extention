@@ -1,4 +1,5 @@
 import { app } from "../../scripts/app.js";
+import { api } from "../../scripts/api.js";
 const comfyNodes = {
     fuck: {
         name: "fuck",
@@ -14,6 +15,85 @@ const comfyNodes = {
         },
     },
 };
+export function createSingleWildcardWidget({ wildcards, onChange, }) {
+    const container = document.createElement("div");
+    container.style.display = "flex";
+    container.style.gap = "6px";
+    container.style.padding = "4px";
+    const state = {
+        wildcard: wildcards[0] || "",
+        mode: "Fixed",
+        position: "suffix",
+    };
+    const emitChange = () => {
+        onChange?.({ ...state });
+    };
+    // Mode Selector
+    const modeSelect = document.createElement("select");
+    const modes = [
+        "Fixed",
+        "increment",
+        "decrement",
+        "random",
+    ];
+    for (const mode of modes) {
+        const opt = document.createElement("option");
+        opt.value = mode;
+        opt.textContent = mode.charAt(0).toUpperCase() + mode.slice(1);
+        modeSelect.appendChild(opt);
+    }
+    modeSelect.onchange = (e) => {
+        const value = e.target
+            .value;
+        state.mode = value;
+        emitChange();
+    };
+    // Wildcard Selector
+    const wildcardSelect = document.createElement("select");
+    wildcardSelect.style.width = "100%";
+    for (const wildcard of wildcards) {
+        const opt = document.createElement("option");
+        opt.value = wildcard;
+        opt.textContent = wildcard;
+        wildcardSelect.appendChild(opt);
+    }
+    wildcardSelect.onchange = (e) => {
+        const value = e.target.value;
+        state.wildcard = value;
+        emitChange();
+    };
+    // Position Selector
+    const positionSelect = document.createElement("select");
+    const positions = ["prefix", "suffix"];
+    for (const pos of positions) {
+        const opt = document.createElement("option");
+        opt.value = pos;
+        opt.textContent = pos.charAt(0).toUpperCase() + pos.slice(1);
+        positionSelect.appendChild(opt);
+    }
+    positionSelect.onchange = (e) => {
+        const value = e.target
+            .value;
+        state.position = value;
+        emitChange();
+    };
+    container.appendChild(modeSelect);
+    container.appendChild(wildcardSelect);
+    container.appendChild(positionSelect);
+    return container;
+}
+// app.extensionManager.registerSidebarTab({
+//   id: "reactSidebar",
+//   icon: "mdi mdi-react",
+//   title: "React Tab",
+//   type: "custom",
+//   render: (el) => {
+//     const container = document.createElement("div");
+//     container.id = "react-sidebar-container";
+//     el.appendChild(container);
+//     renderSidebar(container);
+//   },
+// });
 const myNodes = [
     {
         name: "SimpleTextProcessor",
@@ -22,35 +102,51 @@ const myNodes = [
             nodeData.name = "SimpleTextProcessor";
             nodeData.description = "A simple text processing node";
             const onNodeCreated = nodeType.prototype.onNodeCreated;
-            nodeType.prototype.onNodeCreated = function () {
+            nodeType.prototype.onNodeCreated = async function () {
                 if (onNodeCreated) {
                     onNodeCreated.call(this);
                 }
+                // // ts ignore
+                // // @ts-ignore
+                // this.addDOMWidget(
+                //   "text",
+                //   "Input Field",
+                //   "Input Field",
+                //   (value: string) => {
+                //     // Handle the input field value
+                //     console.log("Input field value:", value);
+                //   }
+                // );
                 // Add custom styling
                 this.color = "#4a90e2";
                 this.bgcolor = "#2c3e50";
-                const btnCB = () => {
-                    this.addWidget("text", "New Field", "New Field", (value) => {
-                        // Handle the new field value
-                        console.log("New field value:", value);
-                    });
-                    this.removeWidgetByName("Add Field");
-                    this.addWidget("button", "Add Field", "", btnCB);
-                    console.log("Adding new field!");
-                    app.extensionManager.toast.add({
-                        severity: "success",
-                        summary: "Added Field",
-                        detail: "Field added successfully!",
-                        life: 2000,
-                    });
+                const btnCB = async () => {
+                    const response = await api.fetchApi(`/stupid/v2`);
+                    const responseText = await response.text();
                 };
                 this.addWidget("button", "Add Field", "", btnCB);
             };
         },
         onNodeCreated: (node, app) => {
+            console.log("stupid node", node);
             console.log("SimpleTextProcessor node created");
         },
-        loadedGraphNode: (node, app) => {
+        loadedGraphNode: async (node, app) => {
+            window.stupidNode = node; // For debugging purposes
+            const response = await api.fetchApi(`/stupid/get_paths3`);
+            const responseText = await response.json();
+            console.log("Response from /stupid/v2:", responseText);
+            responseText["paths"].forEach((path) => {
+                // @ts-ignore
+                node.addDOMWidget(path, "Path Widget", createSingleWildcardWidget({
+                    wildcards: responseText.paths,
+                    onChange: (newWildcards) => {
+                        // Handle the change event
+                        console.log("New wildcards:", newWildcards);
+                    },
+                }));
+            });
+            console.log("stupid node loaded from graph", node);
             console.log("SimpleTextProcessor node loaded from graph");
         },
     },

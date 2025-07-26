@@ -3,7 +3,7 @@ import csv
 import os
 
 class LoraToPathPP:
-    NAME = "Lora To Path ++"
+    NAME = "LoraToPathPP"
     csv_content = []
     def __init__(self):
         # Load the CSV content from the file

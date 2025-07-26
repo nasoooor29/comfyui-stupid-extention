@@ -1,7 +1,5 @@
 import os
 
-
-
 class LorasToPath:
     NAME = "Lora To Path"
     def __init__(self):
@@ -27,13 +25,6 @@ class LorasToPath:
     CATEGORY = "MyCustomNodes/LorasToPath"
  
     def test(self, loras, keyword_on_lora: str, default_value: str):
-        print("--------------------------------")
-        print(loras)
-        print("--------------------------------")
-        print(keyword_on_lora)
-        print("--------------------------------")
-        print(default_value)
-        print("--------------------------------")
         try:
             for lora in loras.split(">"):
                 loraArr = lora.split(">")[0].split(":")
@@ -45,23 +36,3 @@ class LorasToPath:
             print(e)
             return (default_value, )
         return (default_value, )
-        # # Create the file if it doesn't exist
-        # file_path = "runme_script.py"
-        # if not os.path.exists(file_path):
-        #     with open(file_path, "w") as f:
-        #         f.write(
-        #             "def runMe():\n"
-        #             "    return 'Hello from runMe!'\n"
-        #         )
-
-        # # Read the code and execute runMe
-        # try:
-        #     with open(file_path, "r") as f:
-        #         code = f.read()
-        #     exec(code)
-        #     res = runMe()
-        #     return (res, )
-        # except Exception as e:
-        #     return (f"Error: {e}", )
-
- 
