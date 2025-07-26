@@ -1,0 +1,15 @@
+{
+    "name": "comfyui-stupid-extension",
+    "version": "1.0.0",
+    "description": "ComfyUI extension written in TypeScript",
+    "main": "web/index.js",
+    "scripts": {
+        "build": "tsc",
+        "watch": "tsc --watch",
+        "dev": "tsc --watch"
+    },
+    "devDependencies": {
+        "typescript": "^5.0.0",
+        "@comfyorg/comfyui-frontend-types": "^1.0.0"
+    }
+}
