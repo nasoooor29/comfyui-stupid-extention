@@ -2,6 +2,7 @@ from .Nodes.LorasToPath import LorasToPath
 from .Nodes.DataGetter import DataGetter
 from .Nodes.PromptToHash import PromptToHash
 from .Nodes.Lora_to_path_pp import LoraToPathPP
+from .Nodes.SimpleTextProcessor import SimpleTextProcessor
 
 # A dictionary that contains all nodes you want to export with their names
 # NOTE: names should be globally unique
@@ -10,6 +11,7 @@ NODES = [
     DataGetter,
     PromptToHash,
     LoraToPathPP,
+    SimpleTextProcessor,
 ]
 # auto-generate the NODE_CLASS_MAPPINGS and NODE_DISPLAY_NAME_MAPPINGS
 NODE_CLASS_MAPPINGS = {node.NAME: node for node in NODES}
