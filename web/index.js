@@ -1,3 +1,4 @@
+/// <reference path="../types/global.d.ts" />
 import { app } from "../../scripts/app.js";
 app.registerExtension({
     name: "comfyui-stupid-extension",

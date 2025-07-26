@@ -8,3 +8,4 @@ __pycache__/
 # ignore Jupyter Notebook checkpoints
 .ipynb_checkpoints/
 node_modules/
+web/
