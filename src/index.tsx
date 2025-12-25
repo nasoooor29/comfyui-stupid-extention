@@ -47,10 +47,26 @@ app.registerExtension({
       ) {
         const r = onConnectionsChange?.apply(this, arguments);
 
-        const sideStr = side === 1 ? "Input" : "Output";
-        const action = connect ? "ADDED" : "REMOVED";
-        if (sideStr === "Output") return;
-        console.log(`[FUCK NODE] ${action} - ${sideStr} Slot ${slot}`);
+        // Only care about input changes on the "img" slot
+        if (side === 1 && this.inputs && this.inputs[0]?.name === "img") {
+          console.log(
+            `[FUCK NODE] Image input ${connect ? "CONNECTED" : "DISCONNECTED"}`
+          );
+
+          if (connect) {
+            // Add 3 random outputs
+            console.log("[FUCK NODE] Adding 3 random outputs");
+            this.addOutput("output_1", "IMAGE");
+            this.addOutput("output_2", "IMAGE");
+            this.addOutput("output_3", "IMAGE");
+          } else {
+            // Clear outputs
+            console.log("[FUCK NODE] Clearing outputs");
+            while (this.outputs.length > 0) {
+              this.removeOutput(0);
+            }
+          }
+        }
 
         return r;
       };
