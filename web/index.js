@@ -54,12 +54,68 @@ app.registerExtension({
                             const [promptData, workflowNodes] = await read(url);
                             const nodesData = await process(promptData, workflowNodes);
                             console.log(nodesData);
+                            // Clear existing outputs
+                            while (this.outputs.length > 0) {
+                                this.removeOutput(0);
+                            }
+                            console.log("[FUCK NODE] Creating outputs from node inputs");
+                            // // Iterate through the source node's inputs and create outputs
+                            // Object.entries(nodesData).forEach(([key, value]) => {
+                            //   // Skip fields starting with $
+                            //   if (key.startsWith("$")) return;
+                            //   // Skip array values (connections to other nodes)
+                            //   if (Array.isArray(value)) {
+                            //     console.log(`[FUCK NODE] Skipping array field: ${key}`);
+                            //     return;
+                            //   }
+                            //   // Determine type from the value
+                            //   let outputType = "STRING";
+                            //   if (typeof value === "number") {
+                            //     outputType = Number.isInteger(value) ? "INT" : "FLOAT";
+                            //   } else if (typeof value === "boolean") {
+                            //     outputType = "BOOLEAN";
+                            //   }
+                            //   console.log(
+                            //     `[FUCK NODE] Creating output: ${key} (${outputType})`
+                            //   );
+                            //   this.addOutput(key, outputType);
+                            // });
+                            for (const nodeName of Object.keys(nodesData)) {
+                                console.log(`\nProcessed node: ${nodeName}`);
+                                const node = nodesData[nodeName];
+                                if (!node)
+                                    continue;
+                                for (const [key, value] of Object.entries(node)) {
+                                    // Skip metadata and special properties
+                                    if (key.startsWith("$"))
+                                        continue;
+                                    // Skip array inputs (node connections like [nodeId, slot])
+                                    if (Array.isArray(value))
+                                        continue;
+                                    // Skip null/undefined/empty values
+                                    if (value === null || value === undefined)
+                                        continue;
+                                    const strValue = String(value).trim();
+                                    if (strValue.length === 0)
+                                        continue;
+                                    // Display the input with its string length
+                                    const length = strValue.length;
+                                    console.log(`  ${key} (${length}): ${value
+                                        .toString()
+                                        .split("\n")
+                                        .join(" ")}`); // Show only first line
+                                    // Determine type from the value
+                                    let outputType = "STRING";
+                                    if (typeof value === "number") {
+                                        outputType = Number.isInteger(value) ? "INT" : "FLOAT";
+                                    }
+                                    else if (typeof value === "boolean") {
+                                        outputType = "BOOLEAN";
+                                    }
+                                    this.addOutput(`${key} - ${nodeName}`, outputType);
+                                }
+                            }
                         }
-                        // Add 3 random outputs
-                        console.log("[FUCK NODE] Adding 3 random outputs");
-                        this.addOutput("output_1", "IMAGE");
-                        this.addOutput("output_2", "IMAGE");
-                        this.addOutput("output_3", "IMAGE");
                     }
                     else {
                         // Clear outputs
