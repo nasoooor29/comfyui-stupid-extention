@@ -4,6 +4,7 @@ import { app } from "../../scripts/app.js";
 import { LGraphNode } from "@comfyorg/litegraph";
 // import { renderSidebar, SideBar } from "components/sidebar.js";
 // get the type defs of all the methods in ComfyApp
+
 const comfyNodes: Record<string, ComfyNodeDef> = {
   fuck: {
     name: "fuck",
@@ -44,20 +45,11 @@ app.registerExtension({
         link_info,
         output
       ) {
-        console.log("[FUCK NODE] Connection change detected!", {
-          side,
-          slot,
-          connect,
-          link_info,
-          output,
-          nodeType: this.type,
-          nodeId: this.id,
-        });
-
         const r = onConnectionsChange?.apply(this, arguments);
 
         const sideStr = side === 1 ? "Input" : "Output";
         const action = connect ? "ADDED" : "REMOVED";
+        if (sideStr === "Output") return;
         console.log(`[FUCK NODE] ${action} - ${sideStr} Slot ${slot}`);
 
         return r;

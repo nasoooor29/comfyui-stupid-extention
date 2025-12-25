@@ -32,18 +32,11 @@ app.registerExtension({
             // Hijack onConnectionsChange to detect connection changes
             const onConnectionsChange = nodeType.prototype.onConnectionsChange;
             nodeType.prototype.onConnectionsChange = function (side, slot, connect, link_info, output) {
-                console.log("[FUCK NODE] Connection change detected!", {
-                    side,
-                    slot,
-                    connect,
-                    link_info,
-                    output,
-                    nodeType: this.type,
-                    nodeId: this.id,
-                });
                 const r = onConnectionsChange?.apply(this, arguments);
                 const sideStr = side === 1 ? "Input" : "Output";
                 const action = connect ? "ADDED" : "REMOVED";
+                if (sideStr === "Output")
+                    return;
                 console.log(`[FUCK NODE] ${action} - ${sideStr} Slot ${slot}`);
                 return r;
             };
