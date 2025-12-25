@@ -2,6 +2,7 @@
 import { ComfyApp, ComfyNodeDef } from "@comfyorg/comfyui-frontend-types";
 import { app } from "../../scripts/app.js";
 import { LGraphNode } from "@comfyorg/litegraph";
+import { read, process } from "./img.js";
 // import { renderSidebar, SideBar } from "components/sidebar.js";
 // get the type defs of all the methods in ComfyApp
 
@@ -38,7 +39,7 @@ app.registerExtension({
     if (nodeData.name === "fuck") {
       // Hijack onConnectionsChange to detect connection changes
       const onConnectionsChange = nodeType.prototype.onConnectionsChange;
-      nodeType.prototype.onConnectionsChange = function (
+      nodeType.prototype.onConnectionsChange = async function (
         side,
         slot,
         connect,
@@ -54,6 +55,26 @@ app.registerExtension({
           );
 
           if (connect) {
+            // Get the connected node and all its details
+            const sourceNode = this.getInputNode(0);
+            if (sourceNode) {
+              console.log("[FUCK NODE] Source Node Details:", {
+                ...sourceNode,
+              });
+              if (!sourceNode?.imgs) {
+                console.log("no imgs");
+                return;
+              }
+              const url = sourceNode.imgs[0].currentSrc as string;
+              console.log("url", url);
+
+              // Read data from image only
+              const [promptData, workflowNodes] = await read(url);
+
+              const nodesData = await process(promptData, workflowNodes);
+              console.log(nodesData);
+            }
+
             // Add 3 random outputs
             console.log("[FUCK NODE] Adding 3 random outputs");
             this.addOutput("output_1", "IMAGE");
