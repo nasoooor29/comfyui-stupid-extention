@@ -28,15 +28,15 @@ class ImgDataPuller:
             "required": {
                 # "img": ("IMAGE", {"forceInput": True}),
                 "img": (ImgDataPuller.files, {"image_upload": True}),
-                "val1": ("STRING", {"default": ""}),
-                "val2": ("STRING", {"default": ""}),
-                "val3": ("STRING", {"default": ""}),
-                "val4": ("STRING", {"default": ""}),
-                "val5": ("STRING", {"default": ""}),
-                "val6": ("STRING", {"default": ""}),
-                "val7": ("STRING", {"default": ""}),
-                "val8": ("STRING", {"default": ""}),
-                "val9": ("STRING", {"default": ""}),
+                "val1": ("STRING", {"default": "val1"}),
+                "val2": ("STRING", {"default": "val2"}),
+                "val3": ("STRING", {"default": "val3"}),
+                "val4": ("STRING", {"default": "val4"}),
+                "val5": ("STRING", {"default": "val5"}),
+                "val6": ("STRING", {"default": "val6"}),
+                "val7": ("STRING", {"default": "val7"}),
+                "val8": ("STRING", {"default": "val8"}),
+                "val9": ("STRING", {"default": "val9"}),
                 # "loras": ("STRING", {"forceInput": True}),
                 # "keyword_on_lora": ("STRING", {"default": "chara", "multiline": False}),
                 # "default_value": ("STRING", {"default": "random/Comfyui", "multiline": False}),
@@ -46,6 +46,7 @@ class ImgDataPuller:
 
     RETURN_TYPES = (
         "IMAGE",
+        "ANY",
         "ANY",
         "ANY",
         "ANY",
@@ -151,6 +152,17 @@ class ImgDataPuller:
         val8: str,
         val9: str,
     ):
+        values = [
+            val1,
+            val2,
+            val3,
+            val4,
+            val5,
+            val6,
+            val7,
+            val8,
+            val9,
+        ]
         image, mask, file_path = self.get_img(img)
         print(f"Loaded image from: {file_path}")
         print(f"Image tensor shape: {image.shape}")
@@ -164,17 +176,40 @@ class ImgDataPuller:
         workflow_str = pil_image.info.get("workflow", "")
         prompt_json = json.loads(prompt_str) if prompt_str else {}
         workflow_json = json.loads(workflow_str) if workflow_str else {}
-        something = self.process(prompt_json, workflow_json)
-        print(f"Processed nodes: {len(something)}")
-        print(something)
+        nodes_data = self.process(prompt_json, workflow_json)
+        print(f"Processed nodes: {len(nodes_data)}")
+        print(nodes_data)
+
+        # Helper function to extract value from nodes_data using path like "Node Name.PropertyName"
+        def extract_value(path: str) -> str:
+            if not path or not path.strip():
+                return ""
+
+            parts = path.strip().split(".")
+            if len(parts) < 2:
+                return ""
+
+            node_name = parts[0]
+            property_name = ".".join(parts[1:])  # In case property name has dots
+
+            try:
+                if node_name in nodes_data:
+                    node_obj = nodes_data[node_name]
+                    if property_name in node_obj:
+                        value = node_obj[property_name]
+                        # Convert to string if needed
+                        if isinstance(value, (list, dict)):
+                            return json.dumps(value)
+                        return str(value)
+                return ""
+            except Exception as e:
+                print(f"Error extracting {path}: {e}")
+                return ""
+
+        extracted_values = [extract_value(v) for v in values]
+        print(f"Extracted values: {extracted_values}")
+
         return (
             image,
-            img,
-            img,
-            img,
-            img,
-            img,
-            img,
-            img,
-            img,
+            *extracted_values,
         )
