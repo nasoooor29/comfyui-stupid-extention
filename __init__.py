@@ -1,3 +1,5 @@
+from .Nodes.imgPuller import ImgDataPuller
+from .Nodes.sample import SampleNode
 from .Nodes.LorasToPath import LorasToPath
 from .Nodes.DataGetter import DataGetter
 from .Nodes.PromptToHash import PromptToHash
@@ -31,6 +33,8 @@ NODES = [
     ImageDuplicator,
     LatentSelector,
     LatentDuplicator,
+    SampleNode,
+    ImgDataPuller,
 ]
 # auto-generate the NODE_CLASS_MAPPINGS and NODE_DISPLAY_NAME_MAPPINGS
 NODE_CLASS_MAPPINGS = {node.NAME: node for node in NODES}
