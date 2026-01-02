@@ -1,3 +1,4 @@
+from .Nodes.maskAdd import MaskAdd
 from .Nodes.imgPuller import ImgDataPuller
 from .Nodes.sample import SampleNode
 from .Nodes.LorasToPath import LorasToPath
@@ -35,6 +36,7 @@ NODES = [
     LatentDuplicator,
     SampleNode,
     ImgDataPuller,
+    MaskAdd,
 ]
 # auto-generate the NODE_CLASS_MAPPINGS and NODE_DISPLAY_NAME_MAPPINGS
 NODE_CLASS_MAPPINGS = {node.NAME: node for node in NODES}

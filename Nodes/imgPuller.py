@@ -8,6 +8,16 @@ import folder_paths
 import os
 
 
+class AnyType(str):
+    """A special type that can be connected to any other types. Credit to pythongosssss"""
+
+    def __ne__(self, __value: object) -> bool:
+        return False
+
+
+any_type = AnyType("*")
+
+
 class ImgDataPuller:
     NAME = "Img Data Puller"
 
@@ -46,15 +56,17 @@ class ImgDataPuller:
 
     RETURN_TYPES = (
         "IMAGE",
-        "ANY",
-        "ANY",
-        "ANY",
-        "ANY",
-        "ANY",
-        "ANY",
-        "ANY",
-        "ANY",
-        "ANY",
+        any_type,
+        any_type,
+        any_type,
+        any_type,
+        any_type,
+        any_type,
+        any_type,
+        any_type,
+        any_type,
+        any_type,
+        any_type,
     )
     RETURN_NAMES = (
         "image",
@@ -67,6 +79,8 @@ class ImgDataPuller:
         "val 7",
         "val 8",
         "val 9",
+        "all",
+        "original data",
     )
 
     FUNCTION = "run"
@@ -208,8 +222,15 @@ class ImgDataPuller:
 
         extracted_values = [extract_value(v) for v in values]
         print(f"Extracted values: {extracted_values}")
+        # same as the nodes_data but without anything start with $
+        noMetdataNodeData = {
+            k: {ik: iv for ik, iv in v.items() if not ik.startswith("$")}
+            for k, v in nodes_data.items()
+        }
 
         return (
             image,
             *extracted_values,
+            extracted_values,
+            json.dumps(noMetdataNodeData, indent=2),
         )
