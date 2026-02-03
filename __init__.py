@@ -1,3 +1,5 @@
+from .Nodes.rerouteMask import RerouteMask
+from .Nodes.chooseAny import ChooseAny
 from .Nodes.maskAdd import MaskAdd
 from .Nodes.imgPuller import ImgDataPuller
 from .Nodes.sample import SampleNode
@@ -37,6 +39,8 @@ NODES = [
     SampleNode,
     ImgDataPuller,
     MaskAdd,
+    ChooseAny,
+    RerouteMask,
 ]
 # auto-generate the NODE_CLASS_MAPPINGS and NODE_DISPLAY_NAME_MAPPINGS
 NODE_CLASS_MAPPINGS = {node.NAME: node for node in NODES}
