@@ -1,8 +1,18 @@
-print("======================================[START]======================================")
-print(loras)
-print("--------------------------------")
-print(keyword_on_lora)
-print("--------------------------------")
-print(default_value)
-print("--------------------------------")
-print("======================================[END]======================================")
+import sys
+import os
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from logger import logger
+
+logger.log(
+    "======================================[START]======================================"
+)
+logger.log(loras)
+logger.log("--------------------------------")
+logger.log(keyword_on_lora)
+logger.log("--------------------------------")
+logger.log(default_value)
+logger.log("--------------------------------")
+logger.log(
+    "======================================[END]======================================"
+)

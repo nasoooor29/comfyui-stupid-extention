@@ -1,18 +1,31 @@
 import csv
+import sys
+import os
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from logger import logger
+
 csv_content = []
 # Load the CSV content from the file
 try:
-    with open(r"G:\h\ai\comfy\custom_nodes\comfyui-stupid-extention\lora_sorted.csv", "r", encoding="utf-8") as file:
+    with open(
+        r"G:\h\ai\comfy\custom_nodes\comfyui-stupid-extention\lora_sorted.csv",
+        "r",
+        encoding="utf-8",
+    ) as file:
         csv_content = file.readlines()
 except FileNotFoundError:
-    print("CSV file not found. Please ensure 'lora.csv' exists in the current directory.")
+    logger.error(
+        "CSV file not found. Please ensure 'lora.csv' exists in the current directory."
+    )
     exit(1)
 except Exception as e:
-    print(f"An error occurred while reading the CSV file: {e}")
+    logger.error(f"An error occurred while reading the CSV file: {e}")
     exit(1)
 
 prompt = "yue \(arifureta\), "
 tags = prompt.strip().strip(",")
+
 
 def parseCSVRow(row):
     # be careful of the format and the comma escape
@@ -28,7 +41,7 @@ def parseCSVRow(row):
             "core_tags": parts[3].strip(),
             "count": int(parts[4].strip()) if parts[4].strip().isdigit() else 0,
             "solo_count": int(parts[5].strip()) if parts[5].strip().isdigit() else 0,
-            "url": parts[6].strip()
+            "url": parts[6].strip(),
         }
 
 
@@ -44,7 +57,7 @@ def findCharaFromCSVBinarySearch(character: str):
         row = csv_content[mid].strip()
 
         row_char = row.split(",")[0].strip() if row else ""
-        print(f"f: {row_char}")
+        logger.debug(f"f: {row_char}")
         # if row_char first chara is " or " ", skip it
         # print(f"{character}|{row_char}")
         if not row_char or row_char[0].lower() != target_char:
@@ -54,7 +67,6 @@ def findCharaFromCSVBinarySearch(character: str):
             else:
                 high = mid - 1
             continue
-
 
         # First character matches, do full comparison
         if row_char.lower() == character.lower():
@@ -67,6 +79,5 @@ def findCharaFromCSVBinarySearch(character: str):
     return None
 
 
-
 ll = findCharaFromCSVBinarySearch(prompt.replace(" ", "_").replace("\\", "").lower())
-print(ll)
+logger.log(ll)

@@ -1,10 +1,13 @@
 import hashlib
 import csv
 import os
+from ..logger import logger
+
 
 class LoraToPathPP:
     NAME = "LoraToPathPP"
     csv_content = []
+
     def __init__(self):
         # Load the CSV content from the file
         try:
@@ -12,14 +15,16 @@ class LoraToPathPP:
             current_dir = os.path.dirname(os.path.abspath(__file__))
             parent_dir = os.path.dirname(current_dir)
             csv_file_path = os.path.join(parent_dir, "data", "lora_sorted.csv")
-            
+
             with open(csv_file_path, "r", encoding="utf-8") as file:
                 self.csv_content = file.readlines()
         except FileNotFoundError:
-            print("CSV file not found. Please ensure 'lora_sorted.csv' exists in the data directory.")
+            logger.error(
+                "CSV file not found. Please ensure 'lora_sorted.csv' exists in the data directory."
+            )
             self.csv_content = []
         except Exception as e:
-            print(f"An error occurred while reading the CSV file: {e}")
+            logger.error(f"An error occurred while reading the CSV file: {e}")
             self.csv_content = []
 
     def parseCSVRow(self, row):
@@ -35,10 +40,11 @@ class LoraToPathPP:
                 "trigger": parts[2].strip(),
                 "core_tags": parts[3].strip(),
                 "count": int(parts[4].strip()) if parts[4].strip().isdigit() else 0,
-                "solo_count": int(parts[5].strip()) if parts[5].strip().isdigit() else 0,
-                "url": parts[6].strip()
+                "solo_count": (
+                    int(parts[5].strip()) if parts[5].strip().isdigit() else 0
+                ),
+                "url": parts[6].strip(),
             }
-
 
     def findCharaFromCSVBinarySearch(self, character: str):
         target_char = character[0].lower() if character else ""
@@ -63,7 +69,6 @@ class LoraToPathPP:
                     high = mid - 1
                 continue
 
-
             # First character matches, do full comparison
             if row_char.lower() == character.lower():
                 return self.parseCSVRow(row)
@@ -87,8 +92,14 @@ class LoraToPathPP:
                 "normal_suffix": ("STRING", {"default": "", "multiline": False}),
                 "csv_prefix": ("STRING", {"default": "", "multiline": False}),
                 "csv_suffix": ("STRING", {"default": "", "multiline": False}),
-                "keywords_on_lora": ("STRING", {"default": "chara,style,concept", "multiline": False}),
-                "defaultPath": ("STRING", {"default": "random/Comfyui", "multiline": False}),
+                "keywords_on_lora": (
+                    "STRING",
+                    {"default": "chara,style,concept", "multiline": False},
+                ),
+                "defaultPath": (
+                    "STRING",
+                    {"default": "random/Comfyui", "multiline": False},
+                ),
             },
         }
 
@@ -99,37 +110,40 @@ class LoraToPathPP:
 
     CATEGORY = "MyCustomNodes"
 
-
     def specialPathKeywords(self, prefix_or_suffix: str):
         if not prefix_or_suffix:
             return ""
-        
+
         # if it contain %date% put the date
         if "%date%" in prefix_or_suffix:
             from datetime import datetime
+
             date_str = datetime.now().strftime("%Y-%m-%d")
             prefix_or_suffix = prefix_or_suffix.replace("%date%", date_str)
             return prefix_or_suffix
         # if it contain %time% put the time
-        if "%time%" in prefix_or_suffix:    
+        if "%time%" in prefix_or_suffix:
             from datetime import datetime
+
             time_str = datetime.now().strftime("%H-%M-%S")
             prefix_or_suffix = prefix_or_suffix.replace("%time%", time_str)
             return prefix_or_suffix
         # if it contain %unix% put the unix time
         if "%unix%" in prefix_or_suffix:
             import time
+
             unix_time = int(time.time())
             prefix_or_suffix = prefix_or_suffix.replace("%unix%", str(unix_time))
             return prefix_or_suffix
 
         return prefix_or_suffix
-    
+
     def cleanPath(self, path: str):
         # Remove any invalid characters for file paths using regex
         import re
+
         # This regex matches any character that is not a letter, digit, underscore, hyphen, or space
-        path = re.sub(r'[<>:"|?*]', '', path)
+        path = re.sub(r'[<>:"|?*]', "", path)
         path = path.replace(" ", "_")
         return path
 
@@ -145,7 +159,7 @@ class LoraToPathPP:
         csv_suffix: str,
         keywords_on_lora: str,
         isHashMode: bool,
-        defaultPath: str
+        defaultPath: str,
     ):
         # Process the special keywords in the prefixes and suffixes
         hash_prefix = self.specialPathKeywords(hash_prefix)
@@ -158,10 +172,10 @@ class LoraToPathPP:
 
         if isHashMode:
             try:
-                h: str = hashlib.sha256(prompt.encode('utf-8'))
+                h: str = hashlib.sha256(prompt.encode("utf-8"))
                 return (self.cleanPath(f"{hash_prefix}{h.hexdigest()}{hash_suffix}"),)
             except Exception as e:
-                print(e)
+                logger.error(e)
                 return (self.cleanPath(defaultPath),)
 
         tags = promptFilled.split(",")
@@ -169,9 +183,13 @@ class LoraToPathPP:
             tag = tag.strip()
             if not tag:
                 continue
-            chara = self.findCharaFromCSVBinarySearch(tag.replace(" ", "_").replace("\\", "").lower())
+            chara = self.findCharaFromCSVBinarySearch(
+                tag.replace(" ", "_").replace("\\", "").lower()
+            )
             if chara:
-                return (self.cleanPath(f"{csv_prefix}{chara['character']}{csv_suffix}"),)
+                return (
+                    self.cleanPath(f"{csv_prefix}{chara['character']}{csv_suffix}"),
+                )
         try:
             for lora in promptFilled.split(">"):
                 loraArr = lora.split(">")[0].split(":")
@@ -180,11 +198,14 @@ class LoraToPathPP:
                     keywords = keywords_on_lora.split(",")
                     for keyword in keywords:
                         if keyword.lower() in loraName.lower():
-                            return (self.cleanPath(f"{normal_prefix}{loraName}{normal_suffix}"),)
+                            return (
+                                self.cleanPath(
+                                    f"{normal_prefix}{loraName}{normal_suffix}"
+                                ),
+                            )
         except Exception as e:
-            print(e)
+            logger.error(e)
             return (self.cleanPath(defaultPath),)
         # check if the prompt contains a character name
 
-
-        return (self.cleanPath(defaultPath), )
+        return (self.cleanPath(defaultPath),)

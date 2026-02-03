@@ -2,6 +2,7 @@ import comfy
 import comfy.samplers
 from PIL import Image
 import numpy as np
+from ..logger import logger
 
 
 avaliableSamplers = {
@@ -59,6 +60,7 @@ def GetLorasFromStack(loraDict: dict) -> str:
 
 class DataGetter:
     NAME = "Data Getter"
+
     def __init__(self):
         pass
 
@@ -136,20 +138,20 @@ class DataGetter:
             if sampler_node_name == node_title:
                 samplerData = GetSampler(PropName, node)
                 if s == None:
-                    print("sampler data could not be found")
+                    logger.log("sampler data could not be found")
                     continue
                 s.update(samplerData)
             elif positive_node_name == node_title or negative_node_name == node_title:
                 pType = "positive" if positive_node_name == node_title else "negative"
                 p = GetDictFunc(PropName, avaliablePromptNodeTypes, node)
                 if not p:
-                    print(f"{pType} prompt could not be found")
+                    logger.log(f"{pType} prompt could not be found")
                     continue
                 s[f"{pType} prompt"] = p
             elif checkpoint_node_name == node_title:
                 ckpt = GetDictFunc(PropName, avaliableCheckpointNodeTypes, node)
                 if not ckpt:
-                    print("checkpoint could not be found")
+                    logger.log("checkpoint could not be found")
                     continue
                 s["checkpoint"] = ckpt
             elif LORA_STACK_node_name == node_title:

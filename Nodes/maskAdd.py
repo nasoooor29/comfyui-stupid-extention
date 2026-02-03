@@ -1,6 +1,7 @@
 import cv2
 import numpy as np
 import torch
+from ..logger import logger
 
 
 class MaskAdd:
@@ -45,7 +46,7 @@ class MaskAdd:
         masks = [m for m in [mask1, mask2, mask3, mask4, mask5] if m is not None]
         # print type of masks
         for i, m in enumerate(masks):
-            print(f"Mask {i+1} type: {type(m)}")
+            logger.debug(f"Mask {i+1} type: {type(m)}")
 
         if not masks:
             raise ValueError("At least one mask must be provided")

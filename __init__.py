@@ -1,3 +1,4 @@
+from .logger import logger
 from .Nodes.rerouteMask import RerouteMask
 from .Nodes.chooseAny import ChooseAny
 from .Nodes.maskAdd import MaskAdd
@@ -54,3 +55,5 @@ NODE_DISPLAY_NAME_MAPPINGS["lora to path"] = "Lora To Path"
 
 WEB_DIRECTORY = "./web"
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS", "WEB_DIRECTORY"]
+
+logger.log("Custom Stupid Nodes initialized")

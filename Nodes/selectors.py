@@ -3,6 +3,7 @@
 import collections.abc as clabc
 
 import torch
+from ..logger import logger
 
 
 class ImageSelector:
@@ -18,20 +19,20 @@ class ImageSelector:
     def INPUT_TYPES(s):
         """
         Input: list of index of selected image, seperated by comma (",")
-        support colon (":") sperated range (left included, right excluded) 
+        support colon (":") sperated range (left included, right excluded)
         Indexes start with 1 for simplicity
         """
         return {
             "required": {
-                "images": ("IMAGE", ),
-                "selected_indexes": ("STRING", {
-                    "multiline": False,
-                    "default": "1,2,3"
-                }),
+                "images": ("IMAGE",),
+                "selected_indexes": (
+                    "STRING",
+                    {"multiline": False, "default": "1,2,3"},
+                ),
             },
         }
 
-    RETURN_TYPES = ("IMAGE", )
+    RETURN_TYPES = ("IMAGE",)
     # RETURN_NAMES = ("image_output_name",)
 
     FUNCTION = "run"
@@ -57,24 +58,20 @@ class ImageSelector:
 
         selected_index: list[int] = []
         total_indexes: list[int] = list(range(len_first_dim))
-        for s in selected_indexes.strip().split(','):
+        for s in selected_indexes.strip().split(","):
             try:
                 if ":" in s:
-                    _li = s.strip().split(':', maxsplit=1)
+                    _li = s.strip().split(":", maxsplit=1)
                     _start = _li[0]
                     _end = _li[1]
                     if _start and _end:
                         selected_index.extend(
-                            total_indexes[int(_start) - 1:int(_end) - 1]
+                            total_indexes[int(_start) - 1 : int(_end) - 1]
                         )
                     elif _start:
-                        selected_index.extend(
-                            total_indexes[int(_start) - 1:]
-                        )
+                        selected_index.extend(total_indexes[int(_start) - 1 :])
                     elif _end:
-                        selected_index.extend(
-                            total_indexes[:int(_end) - 1]
-                        )
+                        selected_index.extend(total_indexes[: int(_end) - 1])
                 else:
                     x: int = int(s.strip()) - 1
                     if x < len_first_dim:
@@ -83,17 +80,18 @@ class ImageSelector:
                 pass
 
         if selected_index:
-            print(f"ImageSelector: selected: {len(selected_index)} images")
-            return (images[selected_index], )
+            logger.log(f"ImageSelector: selected: {len(selected_index)} images")
+            return (images[selected_index],)
 
-        print(f"ImageSelector: selected no images, passthrough")
-        return (images, )
+        logger.log(f"ImageSelector: selected no images, passthrough")
+        return (images,)
 
 
 class ImageDuplicator:
     """
     Duplicate each images and pipe through
     """
+
     NAME = "image duplicator"
 
     def __init__(self):
@@ -107,17 +105,20 @@ class ImageDuplicator:
         """
         return {
             "required": {
-                "images": ("IMAGE", ),
-                "dup_times": ("INT", {
-                    "default": 2,
-                    "min": 1,
-                    "max": 16,
-                    "step": 1,
-                }),
+                "images": ("IMAGE",),
+                "dup_times": (
+                    "INT",
+                    {
+                        "default": 2,
+                        "min": 1,
+                        "max": 16,
+                        "step": 1,
+                    },
+                ),
             },
         }
 
-    RETURN_TYPES = ("IMAGE", )
+    RETURN_TYPES = ("IMAGE",)
     # RETURN_NAMES = ("image_output_name",)
 
     FUNCTION = "run"
@@ -139,20 +140,20 @@ class ImageDuplicator:
 
         """
 
-        tensor_list = [images
-                       ] + [torch.clone(images) for _ in range(dup_times - 1)]
+        tensor_list = [images] + [torch.clone(images) for _ in range(dup_times - 1)]
 
-        print(
+        logger.log(
             f"ImageDuplicator: dup {dup_times} times,",
             f"return {len(tensor_list)} images",
         )
-        return (torch.cat(tensor_list), )
+        return (torch.cat(tensor_list),)
 
 
 class LatentSelector:
     """
     Select some of the latent images and pipe through
     """
+
     NAME = "latent selector"
 
     def __init__(self):
@@ -162,20 +163,20 @@ class LatentSelector:
     def INPUT_TYPES(s):
         """
         Input: list of index of selected image, seperated by comma (",")
-        support colon (":") sperated range (left included, right excluded) 
+        support colon (":") sperated range (left included, right excluded)
         Indexes start with 1 for simplicity
         """
         return {
             "required": {
-                "latent_image": ("LATENT", ),
-                "selected_indexes": ("STRING", {
-                    "multiline": False,
-                    "default": "1,2,3"
-                }),
+                "latent_image": ("LATENT",),
+                "selected_indexes": (
+                    "STRING",
+                    {"multiline": False, "default": "1,2,3"},
+                ),
             },
         }
 
-    RETURN_TYPES = ("LATENT", )
+    RETURN_TYPES = ("LATENT",)
     # RETURN_NAMES = ("image_output_name",)
 
     FUNCTION = "run"
@@ -184,8 +185,9 @@ class LatentSelector:
 
     CATEGORY = "latent"
 
-    def run(self, latent_image: clabc.Mapping[str, torch.Tensor],
-            selected_indexes: str):
+    def run(
+        self, latent_image: clabc.Mapping[str, torch.Tensor], selected_indexes: str
+    ):
         """
         对latent_image进行筛选，根据selected_indexes指定的索引进行筛选
         Args:
@@ -195,30 +197,26 @@ class LatentSelector:
         Returns:
             筛选后的latent_image，Mapping[str, torch.Tensor]
         """
-        samples = latent_image['samples']
+        samples = latent_image["samples"]
         shape = samples.shape
         len_first_dim = shape[0]
 
         selected_index: list[int] = []
         total_indexes: list[int] = list(range(len_first_dim))
-        for s in selected_indexes.strip().split(','):
+        for s in selected_indexes.strip().split(","):
             try:
                 if ":" in s:
-                    _li = s.strip().split(':', maxsplit=1)
+                    _li = s.strip().split(":", maxsplit=1)
                     _start = _li[0]
                     _end = _li[1]
                     if _start and _end:
                         selected_index.extend(
-                            total_indexes[int(_start) - 1:int(_end) - 1]
+                            total_indexes[int(_start) - 1 : int(_end) - 1]
                         )
                     elif _start:
-                        selected_index.extend(
-                            total_indexes[int(_start) - 1:]
-                        )
+                        selected_index.extend(total_indexes[int(_start) - 1 :])
                     elif _end:
-                        selected_index.extend(
-                            total_indexes[:int(_end) - 1]
-                        )
+                        selected_index.extend(total_indexes[: int(_end) - 1])
                 else:
                     x: int = int(s.strip()) - 1
                     if x < len_first_dim:
@@ -227,17 +225,18 @@ class LatentSelector:
                 pass
 
         if selected_index:
-            print(f"LatentSelector: selected: {len(selected_index)} latents")
-            return ({'samples': samples[selected_index, :, :, :]}, )
+            logger.log(f"LatentSelector: selected: {len(selected_index)} latents")
+            return ({"samples": samples[selected_index, :, :, :]},)
 
-        print(f"LatentSelector: selected no latents, passthrough")
-        return (latent_image, )
+        logger.log(f"LatentSelector: selected no latents, passthrough")
+        return (latent_image,)
 
 
 class LatentDuplicator:
     """
     Duplicate each latent images and pipe through
     """
+
     NAME = "latent duplicator"
 
     def __init__(self):
@@ -250,17 +249,20 @@ class LatentDuplicator:
         """
         return {
             "required": {
-                "latent_image": ("LATENT", ),
-                "dup_times": ("INT", {
-                    "default": 2,
-                    "min": 1,
-                    "max": 16,
-                    "step": 1,
-                }),
+                "latent_image": ("LATENT",),
+                "dup_times": (
+                    "INT",
+                    {
+                        "default": 2,
+                        "min": 1,
+                        "max": 16,
+                        "step": 1,
+                    },
+                ),
             },
         }
 
-    RETURN_TYPES = ("LATENT", )
+    RETURN_TYPES = ("LATENT",)
     # RETURN_NAMES = ("image_output_name",)
 
     FUNCTION = "run"
@@ -269,29 +271,28 @@ class LatentDuplicator:
 
     CATEGORY = "latent"
 
-    def run(self, latent_image: clabc.Mapping[str, torch.Tensor],
-            dup_times: int):
+    def run(self, latent_image: clabc.Mapping[str, torch.Tensor], dup_times: int):
         """
         对latent_image进行复制, 复制次数为dup_times。
-        
+
         Args:
             latent_image (clabc.Mapping[str, torch.Tensor]): 输入的latent_image, 包含'samples'键。
             dup_times (int): 复制次数。
-        
+
         Returns:
             Tuple[Dict[str, torch.Tensor]]: 返回包含samples的字典, samples是一个长度为(dup_times+1)的样本张量。
-        
+
         """
-        samples = latent_image['samples']
+        samples = latent_image["samples"]
 
-        sample_list = [samples] + [
-            torch.clone(samples) for _ in range(dup_times - 1)
-        ]
+        sample_list = [samples] + [torch.clone(samples) for _ in range(dup_times - 1)]
 
-        print(
+        logger.log(
             f"LatentDuplicator: dup {dup_times} times,",
             f"return {len(sample_list)} images",
         )
-        return ({
-            'samples': torch.cat(sample_list),
-        }, )
+        return (
+            {
+                "samples": torch.cat(sample_list),
+            },
+        )

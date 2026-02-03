@@ -1,4 +1,9 @@
 import csv
+import sys
+import os
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from logger import logger
 
 data = []
 
@@ -47,23 +52,23 @@ with open("lora.csv", "r", newline="", encoding="utf-8") as f:
 # remove items solo_count less than 10
 
 # diagnostics
-print(f"Header columns: {header}")
-print(f"Total parsed rows (excluding header): {len(data)}")
+logger.log(f"Header columns: {header}")
+logger.log(f"Total parsed rows (excluding header): {len(data)}")
 if len(data) > 0:
-    print("Sample parsed row 0:")
+    logger.log("Sample parsed row 0:")
     import json
 
-    print(json.dumps(data[0], ensure_ascii=False, indent=2))
+    logger.log(json.dumps(data[0], ensure_ascii=False, indent=2))
 
 # remove items solo_count less than 10
 filtered = [item for item in data if item["solo_count"] >= 10]
-print(f"After solo_count>=10: {len(filtered)}")
+logger.log(f"After solo_count>=10: {len(filtered)}")
 
 # check if trigger contains "small breasts"
 filtered2 = [
     item for item in filtered if "small breasts" in (item["core_tags"] or "").lower()
 ]
-print(f"After trigger filter ('small breasts'): {len(filtered2)}")
+logger.log(f"After trigger filter ('small breasts'): {len(filtered2)}")
 
 # sort by count
 filtered2 = sorted(filtered2, key=lambda x: x["copyright"], reverse=True)

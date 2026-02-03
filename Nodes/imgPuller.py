@@ -6,6 +6,7 @@ import torch
 from PIL import Image, ImageOps
 import folder_paths
 import os
+from ..logger import logger
 
 
 class AnyType(str):
@@ -178,21 +179,21 @@ class ImgDataPuller:
             val9,
         ]
         image, mask, file_path = self.get_img(img)
-        print(f"Loaded image from: {file_path}")
-        print(f"Image tensor shape: {image.shape}")
-        print(f"Mask tensor shape: {mask.shape}")
+        logger.log(f"Loaded image from: {file_path}")
+        logger.log(f"Image tensor shape: {image.shape}")
+        logger.log(f"Mask tensor shape: {mask.shape}")
         pil_image = Image.open(file_path)
-        print(f"PIL Image size: {pil_image.size}")
-        print(f"PIL Image mode: {pil_image.mode}")
-        print(f"PIL Image info: {len(pil_image.info.get('workflow', {}))}")
-        print(f"PIL Image info: {len(pil_image.info.get('prompt', {}))}")
+        logger.log(f"PIL Image size: {pil_image.size}")
+        logger.log(f"PIL Image mode: {pil_image.mode}")
+        logger.log(f"PIL Image info: {len(pil_image.info.get('workflow', {}))}")
+        logger.log(f"PIL Image info: {len(pil_image.info.get('prompt', {}))}")
         prompt_str = pil_image.info.get("prompt", "")
         workflow_str = pil_image.info.get("workflow", "")
         prompt_json = json.loads(prompt_str) if prompt_str else {}
         workflow_json = json.loads(workflow_str) if workflow_str else {}
         nodes_data = self.process(prompt_json, workflow_json)
-        print(f"Processed nodes: {len(nodes_data)}")
-        print(nodes_data)
+        logger.log(f"Processed nodes: {len(nodes_data)}")
+        logger.log(nodes_data)
 
         # Helper function to extract value from nodes_data using path like "Node Name.PropertyName"
         def extract_value(path: str) -> str:
@@ -217,11 +218,11 @@ class ImgDataPuller:
                         return str(value)
                 return ""
             except Exception as e:
-                print(f"Error extracting {path}: {e}")
+                logger.error(f"Error extracting {path}: {e}")
                 return ""
 
         extracted_values = [extract_value(v) for v in values]
-        print(f"Extracted values: {extracted_values}")
+        logger.log(f"Extracted values: {extracted_values}")
         # same as the nodes_data but without anything start with $
         noMetdataNodeData = {
             k: {ik: iv for ik, iv in v.items() if not ik.startswith("$")}
