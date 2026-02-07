@@ -1,26 +1,35 @@
 import os
 import folder_paths
-import server
 from aiohttp import web
+from ..utils import routes
 
-WILDCARD_PATH = os.path.join(folder_paths.get_user_directory(), 'wildcards')
+WILDCARD_PATH = os.path.join(folder_paths.get_user_directory(), "wildcards")
 
-routes = server.PromptServer.instance.routes
+
+# Register the route with auto hot-reload cleanup
 @routes.get("/stupid/get_paths3")
 async def get_version(request):
     return web.json_response({"paths": WildcardThing.crawl_wildcard_path()})
 
+
 class WildcardThing:
     NAME = "Wildcard Thing"
+
     def __init__(self):
         pass
-    
+
     def crawl_wildcard_path():
         if not os.path.exists(WILDCARD_PATH):
             return []
-        a1 = [os.path.join(root, file) for root, _, files in os.walk(WILDCARD_PATH) for file in files]
+        a1 = [
+            os.path.join(root, file)
+            for root, _, files in os.walk(WILDCARD_PATH)
+            for file in files
+        ]
         stripped_a1 = [os.path.relpath(path, WILDCARD_PATH) for path in a1]
-        trimmed_ext = [file.split(".", -1)[0].replace("\\", "/") for file in stripped_a1]
+        trimmed_ext = [
+            file.split(".", -1)[0].replace("\\", "/") for file in stripped_a1
+        ]
         return trimmed_ext
 
     @classmethod
@@ -30,15 +39,15 @@ class WildcardThing:
                 "loras": ("STRING", {"forceInput": True}),
             },
         }
- 
-    RETURN_TYPES = ("STRING", )
-    RETURN_NAMES = ("path", )
- 
+
+    RETURN_TYPES = ("STRING",)
+    RETURN_NAMES = ("path",)
+
     FUNCTION = "test"
- 
-    #OUTPUT_NODE = False
+
+    # OUTPUT_NODE = False
 
     CATEGORY = "MyCustomNodes/WildcardThing"
- 
+
     def test(self, loras):
         return loras

@@ -2,7 +2,7 @@ import comfy
 import comfy.samplers
 from PIL import Image
 import numpy as np
-from ..logger import logger
+from ..utils.logger import logger
 
 
 avaliableSamplers = {

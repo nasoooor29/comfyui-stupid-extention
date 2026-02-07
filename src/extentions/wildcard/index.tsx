@@ -21,7 +21,9 @@ export const wildcardExtension: SidebarTabExtension = {
     // Mount React component
     ReactDOM.createRoot(container).render(
       <React.StrictMode>
-        <Page />
+        <div className="p-2">
+          <Page />
+        </div>
       </React.StrictMode>,
     );
   },

@@ -3,7 +3,7 @@
 import collections.abc as clabc
 
 import torch
-from ..logger import logger
+from ..utils.logger import logger
 
 
 class ImageSelector:

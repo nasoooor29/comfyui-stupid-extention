@@ -1,4 +1,4 @@
-from .logger import logger
+from .utils.logger import logger
 from .Nodes.rerouteMask import RerouteMask
 from .Nodes.chooseAny import ChooseAny
 from .Nodes.maskAdd import MaskAdd
@@ -20,6 +20,18 @@ from .Nodes.selectors import (
     LatentDuplicator,
     LatentSelector,
 )
+from server import PromptServer
+from aiohttp import web
+
+
+routes = PromptServer.instance.routes
+
+# print all the routes for debugging
+for route in routes:
+    # if it contain stupid, print it
+    if "stupid" in str(route):
+        logger.debug(route)
+
 
 # A dictionary that contains all nodes you want to export with their names
 # NOTE: names should be globally unique

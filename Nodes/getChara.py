@@ -1,6 +1,6 @@
 import os
 import folder_paths
-from ..logger import logger
+from ..utils.logger import logger
 
 
 class GetCharaClass:

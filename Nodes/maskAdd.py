@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
 import torch
-from ..logger import logger
+from ..utils.logger import logger
 
 
 class MaskAdd:

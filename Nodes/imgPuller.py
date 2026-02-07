@@ -6,17 +6,8 @@ import torch
 from PIL import Image, ImageOps
 import folder_paths
 import os
-from ..logger import logger
-
-
-class AnyType(str):
-    """A special type that can be connected to any other types. Credit to pythongosssss"""
-
-    def __ne__(self, __value: object) -> bool:
-        return False
-
-
-any_type = AnyType("*")
+from ..utils.logger import logger
+from ..utils.any import any_type
 
 
 class ImgDataPuller:
