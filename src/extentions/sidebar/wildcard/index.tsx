@@ -1,5 +1,5 @@
 import { SidebarTabExtension } from "@comfyorg/comfyui-frontend-types";
-import { CONSTS } from "../../../consts";
+import { CONSTS } from "../../../types/consts";
 import React from "react";
 import ReactDOM from "react-dom/client";
 

@@ -1,5 +1,5 @@
 from .utils.logger import logger
-from .utils.node_registry import get_node_mappings
+from .utils.node_registry import get_registry
 from server import PromptServer
 
 
@@ -30,8 +30,11 @@ for file in handlers_dir.glob("*.py"):
         except Exception as e:
             logger.error(f"Failed to import {module_name}: {e}")
 
+reg = get_registry()
 # Generate mappings from registry
-NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS = get_node_mappings()
+NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS = reg.get_mappings()
+reg.generate_ts_names(os.path.join(os.path.dirname(__file__), "src/types/nodes.gen.ts"))
+
 
 WEB_DIRECTORY = "./web"
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS", "WEB_DIRECTORY"]

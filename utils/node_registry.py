@@ -2,6 +2,7 @@
 Node registration system with decorator for ComfyUI custom nodes
 """
 
+import os
 from .constants import DISPLAY_NAME_PREFIX
 from .logger import logger
 
@@ -61,6 +62,38 @@ class NodeRegistry:
         """Get NODE_CLASS_MAPPINGS and NODE_DISPLAY_NAME_MAPPINGS"""
         return self._nodes.copy(), self._display_names.copy()
 
+    def generate_ts_names(self, location):
+        """Generate TypeScript type definitions for registered nodes
+        Args:
+            location: File path to save the generated TypeScript definitions
+        Example output:
+        export const NODE_CLASS_MAPPINGS = {
+            "NAME": {
+                id: "NAME",
+                category: "CATEGORY",
+                displayName: "DISPLAY_NAME",
+            }
+        }
+        """
+        with open(location, "w") as f:
+            f.write("export const NODE_CLASS_MAPPINGS = {\n")
+            for name, node_class in self._nodes.items():
+                display_name = self._display_names.get(name, name)
+                # convert "hello world", "hello_world", "hello-world", "HelloWorld", "hellowWorld" to "helloWorld"
+                camel_case_name = "".join(
+                    word.capitalize() if i > 0 else word.lower()
+                    for i, word in enumerate(
+                        name.replace("-", " ").replace("_", " ").split()
+                    )
+                )
+                category = getattr(node_class, "CATEGORY", "Uncategorized")
+                f.write(f'    "{camel_case_name}": {{\n')
+                f.write(f'        id: "{name}",\n')
+                f.write(f'        category: "{category}",\n')
+                f.write(f'        displayName: "{display_name}",\n')
+                f.write(f"    }},\n")
+            f.write("};\n")
+
     def clear(self):
         """Clear all registrations (useful for hot reload)"""
         self._nodes.clear()
@@ -110,16 +143,6 @@ def ComfyNode(names=None, display_name=None, category=None):
     return decorator
 
 
-def get_node_mappings():
-    """
-    Get the NODE_CLASS_MAPPINGS and NODE_DISPLAY_NAME_MAPPINGS for ComfyUI
-
-    Returns:
-        tuple: (NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS)
-    """
-    return _registry.get_mappings()
-
-
-def clear_registry():
-    """Clear the node registry (useful for hot reload)"""
-    _registry.clear()
+def get_registry():
+    """Get the global node registry instance"""
+    return _registry
