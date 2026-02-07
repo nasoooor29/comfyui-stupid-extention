@@ -1,17 +1,16 @@
 {
   "compilerOptions": {
-    "jsx": "react",
+    "jsx": "react-jsx",
     "target": "ES2020",
     "module": "ESNext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
     "strict": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "declaration": false,
-    "outDir": "./web",
-    "rootDir": "./src",
+    "noEmit": true,
     "baseUrl": "./src",
     "paths": {
       "../../scripts/app.js": ["../types/comfyui-app"]

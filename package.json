@@ -1,17 +1,20 @@
 {
     "name": "comfyui-stupid-extension",
     "version": "1.0.0",
+    "type": "module",
     "description": "ComfyUI extension written in TypeScript",
     "main": "web/index.js",
     "scripts": {
-        "build": "tsc",
-        "watch": "tsc --watch",
-        "dev": "tsc --watch"
+        "build": "node build.js",
+        "watch": "node build.js --watch",
+        "dev": "node build.js --watch",
+        "type-check": "tsc --noEmit"
     },
     "devDependencies": {
         "@comfyorg/comfyui-frontend-types": "^1.0.0",
         "@types/react": "^19.1.8",
         "@types/react-dom": "^19.1.6",
+        "esbuild": "^0.27.3",
         "typescript": "^5.0.0"
     },
     "dependencies": {

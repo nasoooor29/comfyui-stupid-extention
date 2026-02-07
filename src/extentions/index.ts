@@ -1,5 +1,3 @@
-import { wildcardExtension } from "./wildcard";
+import { wildcardExtension } from "./wildcard/index.js";
 
-export const SIDEBAR = [
-    wildcardExtension
-]
+export const SIDEBAR = [wildcardExtension];
