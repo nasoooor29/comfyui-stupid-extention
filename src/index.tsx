@@ -11,3 +11,7 @@ console.log(msg);
 EXTS.SIDEBAR.forEach((ext) => {
   app.extensionManager.registerSidebarTab(ext);
 });
+
+EXTS.NODES.forEach((node) => {
+  app.registerNodeDef(node.id, node.nodeDef);
+});
