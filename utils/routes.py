@@ -5,7 +5,7 @@ Custom route decorators that automatically handle hot reload by removing old rou
 import server
 from functools import wraps
 
-from utils import logger
+from .logger import logger
 
 
 def _remove_existing_route(path, method):

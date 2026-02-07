@@ -3,6 +3,8 @@ import comfy.samplers
 from PIL import Image
 import numpy as np
 from ..utils.logger import logger
+from ..utils.node_registry import ComfyNode
+from ..utils.constants import CATEGORIES
 
 
 avaliableSamplers = {
@@ -58,8 +60,8 @@ def GetLorasFromStack(loraDict: dict) -> str:
     return result
 
 
+@ComfyNode(names=["Data Getter"], category=CATEGORIES.UTILS)
 class DataGetter:
-    NAME = "Data Getter"
 
     def __init__(self):
         pass

@@ -2,6 +2,8 @@ import os
 import folder_paths
 from aiohttp import web
 from ..utils import routes
+from ..utils.node_registry import ComfyNode
+from ..utils.constants import CATEGORIES
 
 WILDCARD_PATH = os.path.join(folder_paths.get_user_directory(), "wildcards")
 
@@ -12,8 +14,8 @@ async def get_version(request):
     return web.json_response({"paths": WildcardThing.crawl_wildcard_path()})
 
 
+@ComfyNode(names=["Wildcard Thing"], category=CATEGORIES.WILDCARD)
 class WildcardThing:
-    NAME = "Wildcard Thing"
 
     def __init__(self):
         pass

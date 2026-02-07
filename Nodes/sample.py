@@ -1,10 +1,12 @@
+from ..utils.node_registry import ComfyNode
+from ..utils.constants import CATEGORIES
 
 
+@ComfyNode(names=["Sample Node"], category=CATEGORIES.UTILS)
 class SampleNode:
-    NAME = "Sample Node"
     def __init__(self):
         pass
-    
+
     @classmethod
     def INPUT_TYPES(s):
         return {
@@ -14,15 +16,13 @@ class SampleNode:
                 # "default_value": ("STRING", {"default": "random/Comfyui", "multiline": False}),
             },
         }
- 
-    RETURN_TYPES = ("STRING", )
-    RETURN_NAMES = ("path", )
- 
+
+    RETURN_TYPES = ("STRING",)
+    RETURN_NAMES = ("path",)
+
     FUNCTION = "run"
- 
-    #OUTPUT_NODE = False
- 
-    CATEGORY = f"MyCustomNodes/{NAME}"
- 
+
+    # OUTPUT_NODE = False
+
     def run(self, loras):
         pass

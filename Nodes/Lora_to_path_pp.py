@@ -2,10 +2,12 @@ import hashlib
 import csv
 import os
 from ..utils.logger import logger
+from ..utils.node_registry import ComfyNode
+from ..utils.constants import CATEGORIES
 
 
+@ComfyNode(names=["Lora To Path PP", "LoraToPathPP"], category=CATEGORIES.LORAS)
 class LoraToPathPP:
-    NAME = "LoraToPathPP"
     csv_content = []
 
     def __init__(self):

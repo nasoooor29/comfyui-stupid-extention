@@ -1,9 +1,15 @@
 import os
 from ..utils.logger import logger
+from ..utils.node_registry import ComfyNode
+from ..utils.constants import CATEGORIES
 
 
+@ComfyNode(
+    names=["Lora To Path", "lora to path"],
+    display_name="Lora To Path",
+    category=CATEGORIES.LORAS,
+)
 class LorasToPath:
-    NAME = "Lora To Path"
 
     def __init__(self):
         pass
@@ -27,8 +33,6 @@ class LorasToPath:
     FUNCTION = "test"
 
     # OUTPUT_NODE = False
-
-    CATEGORY = "MyCustomNodes/LorasToPath"
 
     def test(self, loras, keyword_on_lora: str, default_value: str):
         try:

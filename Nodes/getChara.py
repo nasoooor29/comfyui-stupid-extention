@@ -1,11 +1,12 @@
 import os
 import folder_paths
 from ..utils.logger import logger
+from ..utils.node_registry import ComfyNode
+from ..utils.constants import CATEGORIES
 
 
+@ComfyNode(names=["Get Characters"], category=CATEGORIES.LORAS)
 class GetCharaClass:
-    NAME = "Get Characters"
-    CATEGORY = f"MyCustomNodes/{NAME}"
     OUTPUT_NODE = True
 
     def __init__(self):

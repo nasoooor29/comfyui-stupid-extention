@@ -2,10 +2,12 @@ import cv2
 import numpy as np
 import torch
 from ..utils.logger import logger
+from ..utils.node_registry import ComfyNode
+from ..utils.constants import CATEGORIES
 
 
+@ComfyNode(names=["Mask Add"], category=CATEGORIES.MASK)
 class MaskAdd:
-    NAME = "Mask Add"
 
     def __init__(self):
         pass
@@ -38,11 +40,9 @@ class MaskAdd:
     RETURN_TYPES = ("MASK",)
     RETURN_NAMES = ("mask",)
 
-    FUNCTION = "doit"
+    FUNCTION = "run"
 
-    CATEGORY = f"MyCustomNodes/{NAME}"
-
-    def doit(self, mask1=None, mask2=None, mask3=None, mask4=None, mask5=None):
+    def run(self, mask1=None, mask2=None, mask3=None, mask4=None, mask5=None):
         masks = [m for m in [mask1, mask2, mask3, mask4, mask5] if m is not None]
         # print type of masks
         for i, m in enumerate(masks):

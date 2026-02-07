@@ -4,10 +4,12 @@ import collections.abc as clabc
 
 import torch
 from ..utils.logger import logger
+from ..utils.node_registry import ComfyNode
+from ..utils.constants import CATEGORIES
 
 
+@ComfyNode(names=["Image Selector"], category=CATEGORIES.SELECTORS)
 class ImageSelector:
-    NAME = "image selector"
     """
     Select some of the images and pipe through
     """
@@ -38,8 +40,6 @@ class ImageSelector:
     FUNCTION = "run"
 
     OUTPUT_NODE = False
-
-    CATEGORY = "image"
 
     def run(self, images: torch.Tensor, selected_indexes: str):
         """
@@ -87,12 +87,11 @@ class ImageSelector:
         return (images,)
 
 
+@ComfyNode(names=["Image Duplicator"], category=CATEGORIES.SELECTORS)
 class ImageDuplicator:
     """
     Duplicate each images and pipe through
     """
-
-    NAME = "image duplicator"
 
     def __init__(self):
         self._name = "ImageDuplicator"
@@ -125,8 +124,6 @@ class ImageDuplicator:
 
     OUTPUT_NODE = False
 
-    CATEGORY = "image"
-
     def run(self, images: torch.Tensor, dup_times: int):
         """
         对输入的图像张量进行复制多次，并将复制后的张量拼接起来返回。
@@ -149,12 +146,11 @@ class ImageDuplicator:
         return (torch.cat(tensor_list),)
 
 
+@ComfyNode(names=["Latent Selector"], category=CATEGORIES.SELECTORS)
 class LatentSelector:
     """
     Select some of the latent images and pipe through
     """
-
-    NAME = "latent selector"
 
     def __init__(self):
         pass
@@ -182,8 +178,6 @@ class LatentSelector:
     FUNCTION = "run"
 
     OUTPUT_NODE = False
-
-    CATEGORY = "latent"
 
     def run(
         self, latent_image: clabc.Mapping[str, torch.Tensor], selected_indexes: str
@@ -232,12 +226,11 @@ class LatentSelector:
         return (latent_image,)
 
 
+@ComfyNode(names=["Latent Duplicator"], category=CATEGORIES.SELECTORS)
 class LatentDuplicator:
     """
     Duplicate each latent images and pipe through
     """
-
-    NAME = "latent duplicator"
 
     def __init__(self):
         pass
@@ -268,8 +261,6 @@ class LatentDuplicator:
     FUNCTION = "run"
 
     OUTPUT_NODE = False
-
-    CATEGORY = "latent"
 
     def run(self, latent_image: clabc.Mapping[str, torch.Tensor], dup_times: int):
         """

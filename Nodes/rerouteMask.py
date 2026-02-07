@@ -1,8 +1,10 @@
 import torch
+from ..utils.node_registry import ComfyNode
+from ..utils.constants import CATEGORIES
 
 
+@ComfyNode(names=["Reroute Mask"], category=CATEGORIES.MASK)
 class RerouteMask:
-    NAME = "Reroute Mask"
 
     def __init__(self):
         pass
@@ -23,8 +25,6 @@ class RerouteMask:
     FUNCTION = "run"
 
     # OUTPUT_NODE = False
-
-    CATEGORY = f"MyCustomNodes/{NAME}"
 
     def run(self, mask: torch.Tensor):
         # mask is always have a value because of forceInput

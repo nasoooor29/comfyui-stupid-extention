@@ -8,10 +8,12 @@ import folder_paths
 import os
 from ..utils.logger import logger
 from ..utils.any import any_type
+from ..utils.node_registry import ComfyNode
+from ..utils.constants import CATEGORIES
 
 
+@ComfyNode(names=["Img Data Puller"], category=CATEGORIES.IMAGE)
 class ImgDataPuller:
-    NAME = "Img Data Puller"
 
     def __init__(self):
         pass
@@ -78,8 +80,6 @@ class ImgDataPuller:
     FUNCTION = "run"
 
     OUTPUT_NODE = True
-
-    CATEGORY = f"MyCustomNodes/{NAME}"
 
     def get_img(self, image: str):
         if image in ImgDataPuller.files:

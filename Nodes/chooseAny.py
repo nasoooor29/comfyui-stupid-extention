@@ -1,11 +1,12 @@
 import torch
 from ..utils.logger import logger
 from ..utils.any import any_type
+from ..utils.node_registry import ComfyNode
+from ..utils.constants import CATEGORIES
 
 
-
+@ComfyNode(names=["Choose Any"], category=CATEGORIES.UTILS)
 class ChooseAny:
-    NAME = "Choose Any"
 
     def __init__(self):
         pass
@@ -37,8 +38,6 @@ class ChooseAny:
     FUNCTION = "run"
 
     # OUTPUT_NODE = False
-
-    CATEGORY = f"MyCustomNodes/{NAME}"
 
     def pre_process_tensor_values(self, vals):
         # if any value is tensor, check it if sum 0 then convert to None

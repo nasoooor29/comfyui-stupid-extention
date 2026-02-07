@@ -1,9 +1,11 @@
 import hashlib
 from ..utils.logger import logger
+from ..utils.node_registry import ComfyNode
+from ..utils.constants import CATEGORIES
 
 
+@ComfyNode(names=["Prompt To Hash"], category=CATEGORIES.UTILS)
 class PromptToHash:
-    NAME = "Prompt To Hash"
 
     def __init__(self):
         pass
@@ -25,8 +27,6 @@ class PromptToHash:
     RETURN_NAMES = ("hash",)
 
     FUNCTION = "test"
-
-    CATEGORY = "MyCustomNodes"
 
     def test(self, prompt: str, defaultPath: str):
         try:
