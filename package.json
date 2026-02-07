@@ -14,6 +14,11 @@
         "typescript": "^5.0.0"
     },
     "dependencies": {
+        "@orpc/client": "^1.13.4",
+        "@orpc/openapi": "^1.13.4",
+        "@orpc/openapi-client": "^1.13.4",
+        "@orpc/server": "^1.13.4",
+        "@orpc/tanstack-query": "^1.13.4",
         "antd": "^6.2.3",
         "react": "^19.1.0",
         "react-dom": "^19.1.0"
