@@ -1,5 +1,5 @@
 import React from "react";
-import { Button, Flex, Spin, TreeDataNode, Tree } from "antd";
+import { Button, Flex, Spin, TreeDataNode, Tree, Modal, Input } from "antd";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { orpc } from "router";
 
@@ -8,6 +8,7 @@ import { app } from "../../scripts/app.js";
 function Page() {
   const [selectedKey, setSelectedKey] = React.useState("");
   const [fileContent, setFileContent] = React.useState("");
+  const [showModla, setShowModal] = React.useState(false);
 
   const wildcards = useQuery(orpc.wildCards.get.queryOptions());
   const treeData = convertPathsToTreeData(wildcards.data || []);
@@ -15,6 +16,7 @@ function Page() {
     orpc.wildCards.getByName.mutationOptions({
       onSuccess(data) {
         setFileContent(data.content);
+        setShowModal(true);
         app.extensionManager.toast.add({
           severity: "success",
           summary: "Success",
@@ -35,7 +37,12 @@ function Page() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-4">Wildcard Manager</h1>
+      <div className="flex items-center justify-between mb-4">
+        <h1 className="text-2xl font-bold mb-4">Wildcard Manager</h1>
+        <Button color="primary" onClick={() => wildcards.refetch()}>
+          Refresh
+        </Button>
+      </div>
       {wildcards.isLoading ? (
         <Spin />
       ) : (
@@ -48,11 +55,30 @@ function Page() {
             if (kk === selectedKey) {
               return;
             }
+            if (!i.node.isLeaf) {
+              return;
+            }
             setSelectedKey(kk);
             getFile.mutate({ params: { name: kk } });
           }}
         />
       )}
+      <Modal
+        title={`Content of ${selectedKey}`}
+        closable={{ "aria-label": "Custom Close Button" }}
+        open={showModla}
+        onOk={() => setShowModal(false)}
+        onCancel={() => setShowModal(false)}
+      >
+        <div className="max-h-[40vh] overflow-auto min-w-[60vw]">
+          <Input.TextArea
+            className="min-w-[100%] min-h-[100%]"
+            value={fileContent}
+            onChange={(e) => setFileContent(e.target.value)}
+          />
+        </div>
+      </Modal>
+
       {fileContent && (
         <div>
           <h2 className="text-xl font-semibold mb-2">File Content</h2>
@@ -62,6 +88,7 @@ function Page() {
     </div>
   );
 }
+
 function convertPathsToTreeData(paths: string[]): TreeDataNode[] {
   const root: Record<string, any> = {};
 

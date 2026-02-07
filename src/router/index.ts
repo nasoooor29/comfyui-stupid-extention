@@ -6,6 +6,12 @@ import { os } from "@orpc/server";
 import { z } from "zod";
 import { createTanstackQueryUtils } from "@orpc/tanstack-query";
 
+const base = os.errors({
+  NotFound: {
+    data: z.object({ error: z.string() }),
+  },
+});
+
 const router = {
   example: os
     .route({
@@ -20,7 +26,7 @@ const router = {
         path: "/stupid/wildcards",
       })
       .output(z.string().array()),
-    getByName: os
+    getByName: base
       .route({
         method: "GET",
         path: "/stupid/wildcards/{name}",

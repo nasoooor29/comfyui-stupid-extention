@@ -1,5 +1,7 @@
 # Register the route with auto hot-reload cleanup
 import os
+
+from ..utils.logger import logger
 from ..utils import routes
 from aiohttp import web
 import folder_paths
@@ -23,6 +25,8 @@ async def crawl_wildcard_paths(request):
         for root, _, files in os.walk(WILDCARD_PATH)
         for file in files
     ]
+    # only txt files
+    a1 = [file for file in a1 if file.endswith(".txt")]
     stripped_a1 = [os.path.relpath(path, WILDCARD_PATH) for path in a1]
     trimmed_ext = [file.split(".", -1)[0].replace("\\", "/") for file in stripped_a1]
     # return trimmed_ext
@@ -33,6 +37,7 @@ async def crawl_wildcard_paths(request):
 async def get_wildcard_content(request):
     wildcard_path = request.match_info["wildcard_path"]
     full_path = os.path.join(WILDCARD_PATH, wildcard_path + ".txt")
+    logger.debug(f"Requested wildcard path: {wildcard_path}, full path: {full_path}")
     if not os.path.exists(full_path):
         return web.json_response({"error": "File not found"}, status=404)
     with open(full_path, "r") as f:
