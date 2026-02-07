@@ -13,6 +13,32 @@ const router = {
       path: "/stupid/example",
     })
     .output(z.object({ message: z.string() })),
+  wildCards: {
+    get: os
+      .route({
+        method: "GET",
+        path: "/stupid/wildcards",
+      })
+      .output(z.string().array()),
+    getByName: os
+      .route({
+        method: "GET",
+        path: "/stupid/wildcards/{name}",
+        inputStructure: "detailed",
+      })
+      .input(
+        z.object({
+          params: z.object({
+            name: z.string(),
+          }),
+        }),
+      )
+      .output(
+        z.object({
+          content: z.string(),
+        }),
+      ),
+  },
 };
 
 const link = new OpenAPILink(router, {

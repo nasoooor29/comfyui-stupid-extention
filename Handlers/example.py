@@ -1,8 +1,40 @@
 # Register the route with auto hot-reload cleanup
+import os
 from ..utils import routes
 from aiohttp import web
+import folder_paths
+
+
+WILDCARD_PATH = os.path.join(folder_paths.get_user_directory(), "wildcards")
 
 
 @routes.get("/stupid/example")
-async def get_version(request):
+async def example(request):
     return web.json_response({"message": "Hello from the example route!"})
+
+
+# Register the route with auto hot-reload cleanup
+@routes.get("/stupid/wildcards")
+async def crawl_wildcard_paths(request):
+    if not os.path.exists(WILDCARD_PATH):
+        return []
+    a1 = [
+        os.path.join(root, file)
+        for root, _, files in os.walk(WILDCARD_PATH)
+        for file in files
+    ]
+    stripped_a1 = [os.path.relpath(path, WILDCARD_PATH) for path in a1]
+    trimmed_ext = [file.split(".", -1)[0].replace("\\", "/") for file in stripped_a1]
+    # return trimmed_ext
+    return web.json_response(trimmed_ext)
+
+
+@routes.get("/stupid/wildcards/{wildcard_path:.*}")
+async def get_wildcard_content(request):
+    wildcard_path = request.match_info["wildcard_path"]
+    full_path = os.path.join(WILDCARD_PATH, wildcard_path + ".txt")
+    if not os.path.exists(full_path):
+        return web.json_response({"error": "File not found"}, status=404)
+    with open(full_path, "r") as f:
+        content = f.read()
+    return web.json_response({"content": content})

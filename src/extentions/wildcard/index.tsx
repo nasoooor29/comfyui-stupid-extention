@@ -4,6 +4,8 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 
 import Page from "./page.js";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ConfigProvider, theme } from "antd";
 
 export const wildcardExtension: SidebarTabExtension = {
   id: `${CONSTS.PREFIX} wildcard manager`,
@@ -17,13 +19,22 @@ export const wildcardExtension: SidebarTabExtension = {
     const container = document.createElement("div");
     container.id = "wildcard-extension-container";
     c.appendChild(container);
+    const queryClient = new QueryClient({});
 
     // Mount React component
     ReactDOM.createRoot(container).render(
       <React.StrictMode>
-        <div className="p-2">
-          <Page />
-        </div>
+        <QueryClientProvider client={queryClient}>
+          <ConfigProvider
+            theme={{
+              algorithm: theme.darkAlgorithm,
+            }}
+          >
+            <div className="p-2">
+              <Page />
+            </div>
+          </ConfigProvider>
+        </QueryClientProvider>
       </React.StrictMode>,
     );
   },
