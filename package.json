@@ -4,9 +4,8 @@
     "description": "ComfyUI extension written in TypeScript",
     "main": "web/index.js",
     "scripts": {
-        "build": "tsc",
-        "watch": "tsc --watch",
-        "dev": "tsc --watch"
+        "build": "bun build --minify --outdir=web --external='../../scripts/*' --splitting ./src/index.tsx",
+        "dev": "bun build --watch --minify --outdir=web --external='../../scripts/*' --splitting ./src/index.tsx"
     },
     "devDependencies": {
         "@comfyorg/comfyui-frontend-types": "^1.0.0",
