@@ -8,14 +8,10 @@ app.registerExtension({
   async beforeRegisterNodeDef(nodeType, nodeData, app) {
     if (nodeData.display_name !== NODE.displayName) return;
     // You can modify the node definition here before it's registered
-    console.log(`[stupid] Registering node:`, nodeData);
+    console.log(`Registering node:`, nodeData);
   },
   async nodeCreated(node, app) {
-    console.log(
-      "[stupid] nodeCreated called for node:",
-      node.constructor.title,
-    );
     if (node.constructor.title !== NODE.displayName) return;
-    console.log(`[stupid] Node created: ${node.constructor.title}`);
+    console.log(`Node created: ${node.constructor.title}`);
   },
 });
