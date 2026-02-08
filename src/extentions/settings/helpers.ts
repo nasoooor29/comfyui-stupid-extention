@@ -6,6 +6,7 @@ export type SettingDef = {
   type: "boolean" | "text" | "number" | "url";
   default: boolean | string | number;
   label: string;
+  category: string;
 };
 
 export const buildSchemaField = (def: SettingDef) => {
@@ -51,7 +52,7 @@ export const createSettingsExtension = <T extends Record<string, SettingDef>>(
   extensionShort: string,
 ) => {
   return Object.entries(settingsDef).map(([key, def]) => ({
-    id: `${extensionShort}.v1.${key}`,
+    id: `${extensionShort}.${def.category}.${key}`,
     name: def.label,
     defaultValue: def.default,
     type: def.type,
