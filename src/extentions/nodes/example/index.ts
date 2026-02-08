@@ -21,13 +21,16 @@ app.registerExtension({
   async beforeRegisterNodeDef(nodeType, nodeData, app) {
     if (nodeType.title !== ID) return;
     // You can modify the node definition here before it's registered
-    console.log(`Registering node: ${nodeType.title}`);
+    console.log(`[stupid] Registering node: ${nodeType.title}`);
 
     // modify the onExecute Behavior of the node
     const onExecuted = nodeType.prototype.onExecute;
     nodeType.prototype.onExecute = function (message) {
       onExecuted?.apply(this, arguments);
-      console.log(`Node ${nodeType.title} executed with message:`, message);
+      console.log(
+        `[stupid] Node ${nodeType.title} executed with message:`,
+        message,
+      );
     };
   },
   async nodeCreated(node, app) {},

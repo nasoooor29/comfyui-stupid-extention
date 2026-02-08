@@ -2,6 +2,7 @@
 import * as EXTS from "./extentions/index.js";
 import { app } from "../../scripts/app.js";
 import { client } from "router/index.js";
+import "./extentions/interceptors"; // Import all interceptors to register them
 
 console.log("Hello from the Stupid Extension!");
 

@@ -1,102 +1,102 @@
 export const NODE_CLASS_MAPPINGS = {
-  chooseAny: {
-    id: "Choose Any",
-    category: "stupid/Utils",
-    displayName: "(stupid): Choose Any",
-  },
-  cutByMask: {
-    id: "Cut By Mask",
-    category: "stupid/Mask",
-    displayName: "(stupid): Cut By Mask",
-  },
-  dataGetter: {
-    id: "Data Getter",
-    category: "stupid/Utils",
-    displayName: "(stupid): Data Getter",
-  },
-  getCharacters: {
-    id: "Get Characters",
-    category: "stupid/Loras",
-    displayName: "(stupid): Get Characters",
-  },
-  imgDataPuller: {
-    id: "Img Data Puller",
-    category: "stupid/Image",
-    displayName: "(stupid): Img Data Puller",
-  },
-  loraToPath: {
-    id: "Lora To Path",
-    category: "stupid/Loras",
-    displayName: "(stupid): Lora To Path",
-  },
-  loraToPath: {
-    id: "lora to path",
-    category: "stupid/Loras",
-    displayName: "(stupid): Lora To Path",
-  },
-  loraToPathPp: {
-    id: "Lora To Path PP",
-    category: "stupid/Loras",
-    displayName: "(stupid): Lora To Path PP",
-  },
-  loratopathpp: {
-    id: "LoraToPathPP",
-    category: "stupid/Loras",
-    displayName: "(stupid): Lora To Path PP",
-  },
-  maskAdd: {
-    id: "Mask Add",
-    category: "stupid/Mask",
-    displayName: "(stupid): Mask Add",
-  },
-  promptToHash: {
-    id: "Prompt To Hash",
-    category: "stupid/Utils",
-    displayName: "(stupid): Prompt To Hash",
-  },
-  readTextFile: {
-    id: "Read Text File",
-    category: "stupid/Text",
-    displayName: "(stupid): Read Text File",
-  },
-  rerouteMask: {
-    id: "Reroute Mask",
-    category: "stupid/Mask",
-    displayName: "(stupid): Reroute Mask",
-  },
-  sampleNode: {
-    id: "Sample Node",
-    category: "stupid/Utils",
-    displayName: "(stupid): Sample Node",
-  },
-  imageSelector: {
-    id: "Image Selector",
-    category: "stupid/Selectors",
-    displayName: "(stupid): Image Selector",
-  },
-  imageDuplicator: {
-    id: "Image Duplicator",
-    category: "stupid/Selectors",
-    displayName: "(stupid): Image Duplicator",
-  },
-  latentSelector: {
-    id: "Latent Selector",
-    category: "stupid/Selectors",
-    displayName: "(stupid): Latent Selector",
-  },
-  latentDuplicator: {
-    id: "Latent Duplicator",
-    category: "stupid/Selectors",
-    displayName: "(stupid): Latent Duplicator",
-  },
-  simpleTextProcessor: {
-    id: "Simple Text Processor",
-    category: "stupid/Text",
-    displayName: "(stupid): Simple Text Processor",
-  },
-  wildcardThing: {
-    id: "Wildcard Thing",
-    category: "stupid/Wildcard",
-    displayName: "(stupid): Wildcard Thing",
-  },
+    "chooseAny": {
+        id: "Choose Any",
+        category: "stupid/Utils",
+        displayName: "(stupid): Choose Any",
+    },
+    "cutByMask": {
+        id: "Cut By Mask",
+        category: "stupid/Mask",
+        displayName: "(stupid): Cut By Mask",
+    },
+    "dataGetter": {
+        id: "Data Getter",
+        category: "stupid/Utils",
+        displayName: "(stupid): Data Getter",
+    },
+    "getCharacters": {
+        id: "Get Characters",
+        category: "stupid/Loras",
+        displayName: "(stupid): Get Characters",
+    },
+    "imgDataPuller": {
+        id: "Img Data Puller",
+        category: "stupid/Image",
+        displayName: "(stupid): Img Data Puller",
+    },
+    "loraToPath": {
+        id: "Lora To Path",
+        category: "stupid/Loras",
+        displayName: "(stupid): Lora To Path",
+    },
+    "loraToPath": {
+        id: "lora to path",
+        category: "stupid/Loras",
+        displayName: "(stupid): Lora To Path",
+    },
+    "loraToPathPp": {
+        id: "Lora To Path PP",
+        category: "stupid/Loras",
+        displayName: "(stupid): Lora To Path PP",
+    },
+    "loratopathpp": {
+        id: "LoraToPathPP",
+        category: "stupid/Loras",
+        displayName: "(stupid): Lora To Path PP",
+    },
+    "maskAdd": {
+        id: "Mask Add",
+        category: "stupid/Mask",
+        displayName: "(stupid): Mask Add",
+    },
+    "promptToHash": {
+        id: "Prompt To Hash",
+        category: "stupid/Utils",
+        displayName: "(stupid): Prompt To Hash",
+    },
+    "readTextFile": {
+        id: "Read Text File",
+        category: "stupid/Text",
+        displayName: "(stupid): Read Text File",
+    },
+    "rerouteMask": {
+        id: "Reroute Mask",
+        category: "stupid/Mask",
+        displayName: "(stupid): Reroute Mask",
+    },
+    "sampleNode": {
+        id: "Sample Node",
+        category: "stupid/Utils",
+        displayName: "(stupid): Sample Node",
+    },
+    "imageSelector": {
+        id: "Image Selector",
+        category: "stupid/Selectors",
+        displayName: "(stupid): Image Selector",
+    },
+    "imageDuplicator": {
+        id: "Image Duplicator",
+        category: "stupid/Selectors",
+        displayName: "(stupid): Image Duplicator",
+    },
+    "latentSelector": {
+        id: "Latent Selector",
+        category: "stupid/Selectors",
+        displayName: "(stupid): Latent Selector",
+    },
+    "latentDuplicator": {
+        id: "Latent Duplicator",
+        category: "stupid/Selectors",
+        displayName: "(stupid): Latent Duplicator",
+    },
+    "simpleTextProcessor": {
+        id: "Simple Text Processor",
+        category: "stupid/Text",
+        displayName: "(stupid): Simple Text Processor",
+    },
+    "wildcardThing": {
+        id: "Wildcard Thing",
+        category: "stupid/Wildcard",
+        displayName: "(stupid): Wildcard Thing",
+    },
 };
