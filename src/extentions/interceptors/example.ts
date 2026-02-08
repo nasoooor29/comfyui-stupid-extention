@@ -1,10 +1,6 @@
 import { NODE_CLASS_MAPPINGS } from "types/nodes.gen.js";
 import { app } from "../../scripts/app.js";
-const NODE = {
-  id: "lora to path",
-  category: "stupid/Loras",
-  displayName: "(stupid): Lora To Path",
-};
+const NODE = NODE_CLASS_MAPPINGS.loraToPathPp;
 console.log(NODE_CLASS_MAPPINGS);
 console.log("[stupid] Registering interceptor for node:", NODE.id);
 app.registerExtension({
