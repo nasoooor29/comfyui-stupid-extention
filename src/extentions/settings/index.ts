@@ -15,10 +15,8 @@ app.registerExtension({
   name: CONSTS.MAIN_EXTENSION_ID,
   settings: createSettingsExtension(SETTINGS_DEF, CONSTS.MAIN_EXTENSION_SHORT),
 });
-
 export const getSettings = createSettingsGetter(
   SETTINGS_DEF,
   settingsSchema,
   CONSTS.MAIN_EXTENSION_SHORT,
-  app,
 );

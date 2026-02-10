@@ -1,5 +1,7 @@
 # Register the route with auto hot-reload cleanup
+from glob import glob
 import os
+from pathlib import Path
 
 from ..utils.logger import logger
 from ..utils import routes
@@ -10,16 +12,11 @@ import folder_paths
 WILDCARD_PATH = os.path.join(folder_paths.get_user_directory(), "wildcards")
 
 
-@routes.get("/stupid/example")
-async def example(request):
-    return web.json_response({"message": "Hello from the example route!"})
-
-
 # Register the route with auto hot-reload cleanup
 @routes.get("/stupid/wildcards")
 async def crawl_wildcard_paths(request):
     if not os.path.exists(WILDCARD_PATH):
-        return []
+        return web.json_response([])
     a1 = [
         os.path.join(root, file)
         for root, _, files in os.walk(WILDCARD_PATH)

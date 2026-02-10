@@ -1,6 +1,7 @@
 // don't touch this file, it's just a helper for settings extensions
 // this file is MAGIC
 import z from "zod";
+import { app } from "../../scripts/app.js";
 
 export type SettingDef = {
   type: "boolean" | "text" | "number" | "url";
@@ -66,7 +67,6 @@ export const createSettingsGetter = <
   settingsDef: T,
   schema: S,
   extensionShort: string,
-  app: any,
 ) => {
   return (): z.infer<S> => {
     const raw = Object.fromEntries(

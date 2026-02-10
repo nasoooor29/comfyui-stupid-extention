@@ -25,4 +25,16 @@ export const SETTINGS_DEF = {
     label: "URL Setting",
     category: "General",
   },
+  dirsToGetLastOutputsFrom: {
+    type: "text",
+    default: "ill/chara,adetailer,upscaled,ill/hashes",
+    label: "Directories to Get Last Outputs From",
+    category: "Latest Outputs",
+  },
+  numberOfLatestImagesToShow: {
+    type: "number",
+    default: 5,
+    label: "Number of Latest Images to Show",
+    category: "Latest Outputs",
+  },
 } satisfies Record<string, SettingDef>;

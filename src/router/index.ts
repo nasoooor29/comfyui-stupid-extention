@@ -5,6 +5,7 @@ import type { ContractRouterClient } from "@orpc/contract";
 import { os } from "@orpc/server";
 import { z } from "zod";
 import { createTanstackQueryUtils } from "@orpc/tanstack-query";
+import { getSettings } from "extentions/settings";
 
 const base = os.errors({
   NotFound: {
@@ -19,6 +20,27 @@ const router = {
       path: "/stupid/example",
     })
     .output(z.object({ message: z.string() })),
+  latest: {
+    get: os
+      .route({
+        method: "GET",
+        path: "/stupid/latest",
+        inputStructure: "detailed",
+      })
+      .input(
+        z.object({
+          query: z.object({
+            paths: z.string(),
+            amount: z.number(),
+          }),
+        }),
+      )
+      .output(
+        z.object({
+          latest_files: z.record(z.string(), z.string().array()),
+        }),
+      ),
+  },
   wildCards: {
     get: os
       .route({
