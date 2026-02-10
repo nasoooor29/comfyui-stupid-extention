@@ -43,3 +43,31 @@ async def get_wildcard_content(request):
     with open(full_path, "r") as f:
         content = f.read()
     return web.json_response({"content": content})
+
+
+@routes.put("/stupid/wildcards/{wildcard_path:.*}")
+async def update_wildcard_content(request):
+    wildcard_path = request.match_info["wildcard_path"]
+    full_path = os.path.join(WILDCARD_PATH, wildcard_path + ".txt")
+    logger.debug(f"Updating wildcard path: {wildcard_path}, full path: {full_path}")
+
+    if not os.path.exists(full_path):
+        return web.json_response({"error": "File not found"}, status=404)
+
+    try:
+        data = await request.json()
+        content = data.get("content", "")
+
+        # Create directory if it doesn't exist
+        os.makedirs(os.path.dirname(full_path), exist_ok=True)
+
+        with open(full_path, "w") as f:
+            f.write(content)
+
+        logger.info(f"Successfully updated wildcard: {wildcard_path}")
+        return web.json_response(
+            {"message": "File updated successfully", "content": content}
+        )
+    except Exception as e:
+        logger.error(f"Error updating wildcard {wildcard_path}: {str(e)}")
+        return web.json_response({"error": str(e)}, status=500)

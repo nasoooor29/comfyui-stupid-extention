@@ -30,7 +30,7 @@ export const wildcardExtension: SidebarTabExtension = {
               algorithm: theme.darkAlgorithm,
             }}
           >
-            <div className="p-2">
+            <div className="p-3 h-full">
               <Page />
             </div>
           </ConfigProvider>

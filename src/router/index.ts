@@ -44,6 +44,28 @@ const router = {
           content: z.string(),
         }),
       ),
+    updateByName: base
+      .route({
+        method: "PUT",
+        path: "/stupid/wildcards/{name}",
+        inputStructure: "detailed",
+      })
+      .input(
+        z.object({
+          params: z.object({
+            name: z.string(),
+          }),
+          body: z.object({
+            content: z.string(),
+          }),
+        }),
+      )
+      .output(
+        z.object({
+          message: z.string(),
+          content: z.string(),
+        }),
+      ),
   },
 };
 
