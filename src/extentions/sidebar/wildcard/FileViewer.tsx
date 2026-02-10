@@ -43,6 +43,8 @@ export function FileViewer({
     });
   };
 
+  const lineCount = fileContent ? fileContent.split("\n").length : 0;
+
   if (!selectedKey) {
     return (
       <div className="flex-1 flex items-center justify-center">
@@ -58,9 +60,14 @@ export function FileViewer({
       {/* Viewer Header */}
       <div className="flex-shrink-0 mb-2">
         <div className="flex items-center justify-between mb-2">
-          <Text strong className="text-sm truncate flex-1" title={selectedKey}>
-            {selectedKey.split("/").pop()}
-          </Text>
+          <div className="flex items-center gap-2 flex-1 min-w-0">
+            <Text strong className="text-sm truncate" title={selectedKey}>
+              {selectedKey.split("/").pop()}
+            </Text>
+            <Text type="secondary" className="text-xs">
+              ({lineCount} lines)
+            </Text>
+          </div>
           <Space size="small">
             <Button
               size="small"
@@ -90,7 +97,7 @@ export function FileViewer({
           </div>
         ) : (
           <div className="h-full overflow-auto border border-gray-700 rounded p-3">
-            <pre className="whitespace-pre-wrap font-mono text-xs m-0">
+            <pre className="whitespace-pre font-mono text-xs m-0 overflow-x-auto">
               {fileContent || "Empty file"}
             </pre>
           </div>
