@@ -6,10 +6,8 @@ import { orpc } from "router";
 
 function Page() {
   const settings = getSettings();
-  const [imgWidth, setImgWidth] = React.useState(200);
-  const [amount, setAmount] = React.useState(
-    settings.numberOfLatestImagesToShow,
-  );
+  const [imgWidth, setImgWidth] = React.useState(100);
+  const [amount, setAmount] = React.useState(2);
   const latest = useQuery(
     orpc.latest.get.queryOptions({
       input: {
@@ -32,7 +30,7 @@ function Page() {
       </h3>
       <div>
         <h3 className="font-bold mb-4">Settings</h3>
-        <div className="flex items-center gap-4 mb-4">
+        <div className="flex items-center gap-4">
           <span>Image Width:</span>
           <Slider
             min={100}
@@ -43,7 +41,7 @@ function Page() {
           />
           <span>{imgWidth}px</span>
         </div>
-        <div className="flex items-center gap-4 mb-4">
+        <div className="flex items-center gap-4">
           <span>Amount:</span>
           <Slider
             min={1}
@@ -61,15 +59,15 @@ function Page() {
       ) : latest.error ? (
         <p>Error loading latest outputs</p>
       ) : latest.data ? (
-        <div className="space-y-4">
+        <div className="flex flex-wrap gap-4">
           {Object.entries(latest.data.latest_files).map(([path, files]) => (
-            <div key={path}>
-              <h3 className="text-md font-semibold">{path}</h3>
-              <div className="flex flex-wrap gap-2 mt-2">
+            <div key={path} className="flex flex-col gap-2">
+              <h3 className="text-sm font-semibold">{path}</h3>
+              <div className="flex flex-wrap gap-2">
                 {files.map((file) => (
                   <div
                     key={file}
-                    className="border border-gray-700 rounded p-2"
+                    className="border border-gray-700 rounded p-1"
                   >
                     <img
                       src={`/stupid/img/${file}`}
