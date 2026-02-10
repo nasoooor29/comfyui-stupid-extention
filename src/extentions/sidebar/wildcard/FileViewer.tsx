@@ -1,6 +1,6 @@
 import React from "react";
-import { Button, Spin, Typography } from "antd";
-import { EditOutlined } from "@ant-design/icons";
+import { Button, Spin, Typography, Space } from "antd";
+import { EditOutlined, CopyOutlined } from "@ant-design/icons";
 import { useMutation } from "@tanstack/react-query";
 import { orpc } from "router";
 import { app } from "../../scripts/app.js";
@@ -30,6 +30,19 @@ export function FileViewer({
       },
     }),
   );
+
+  const handleCopyPath = () => {
+    const wildcardPath = `__${selectedKey}__`;
+    navigator.clipboard.writeText(wildcardPath).then(() => {
+      app.extensionManager.toast.add({
+        severity: "success",
+        summary: "Copied",
+        detail: `Copied: ${wildcardPath}`,
+        life: 2000,
+      });
+    });
+  };
+
   if (!selectedKey) {
     return (
       <div className="flex-1 flex items-center justify-center">
@@ -48,14 +61,24 @@ export function FileViewer({
           <Text strong className="text-sm truncate flex-1" title={selectedKey}>
             {selectedKey.split("/").pop()}
           </Text>
-          <Button
-            size="small"
-            type="primary"
-            icon={<EditOutlined />}
-            onClick={onEdit}
-          >
-            Edit
-          </Button>
+          <Space size="small">
+            <Button
+              size="small"
+              icon={<CopyOutlined />}
+              onClick={handleCopyPath}
+              title="Copy wildcard path"
+            >
+              Copy
+            </Button>
+            <Button
+              size="small"
+              type="primary"
+              icon={<EditOutlined />}
+              onClick={onEdit}
+            >
+              Edit
+            </Button>
+          </Space>
         </div>
       </div>
 
