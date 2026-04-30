@@ -27,7 +27,7 @@ export const SETTINGS_DEF = {
   },
   dirsToGetLastOutputsFrom: {
     type: "text",
-    default: "ill/chara,adetailer,upscaled,ill/hashes",
+    default: "ill/chara,adetailer,upscaled,ill/hashes,random",
     label: "Directories to Get Last Outputs From",
     category: "Latest Outputs",
   },

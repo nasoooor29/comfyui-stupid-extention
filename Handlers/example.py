@@ -42,6 +42,15 @@ async def get_wildcard_content(request):
     return web.json_response({"content": content})
 
 
+@routes.get("/stupid/open_wildcard_folder")
+async def open_wildcard_folder(request):
+    folder_path = WILDCARD_PATH
+    if not os.path.exists(folder_path):
+        return web.json_response({"error": "Folder not found"}, status=404)
+    os.startfile(folder_path)
+    return web.json_response({"message": "Folder opened successfully"})
+
+
 @routes.put("/stupid/wildcards/{wildcard_path:.*}")
 async def update_wildcard_content(request):
     wildcard_path = request.match_info["wildcard_path"]

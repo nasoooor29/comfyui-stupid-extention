@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Badge, Slider, Splitter } from "antd";
 import { getSettings } from "extentions/settings";
 import React from "react";
-import { orpc } from "router";
+import { client, orpc } from "router";
 
 function Page() {
   const settings = getSettings();
@@ -25,7 +25,14 @@ function Page() {
         Showing latest {amount} images from selected directories:
         <Splitter />
         {settings.dirsToGetLastOutputsFrom.split(",").map((dir) => (
-          <Badge key={dir} count={dir} />
+          <Badge
+            key={dir}
+            count={dir}
+            onClick={async () => {
+              console.log(`Opening directory: ${dir}`);
+              await client.latest.openDir({ params: { dir_path: dir } });
+            }}
+          />
         ))}
       </h3>
       <div>
@@ -62,7 +69,24 @@ function Page() {
         <div className="flex flex-wrap gap-4">
           {Object.entries(latest.data.latest_files).map(([path, files]) => (
             <div key={path} className="flex flex-col gap-2">
-              <h3 className="text-sm font-semibold">{path}</h3>
+              <h3
+                className="text-sm font-semibold"
+                onClick={async () => {
+                  console.log(`Opening directory: ${path}`);
+                  const firstFile = files[0];
+                  // assuming the first file is "someDirWithSlashes/img.png" and we want to open "someDirWithSlashes"
+                  // we can just remove the last part after the last slash to get the directory path
+                  const dirPath = firstFile
+                    .split(/[\\/]/)
+                    .slice(0, -1)
+                    .join("/");
+                  await client.latest.openDir({
+                    params: { dir_path: dirPath },
+                  });
+                }}
+              >
+                {path}
+              </h3>
               <div className="flex flex-wrap gap-2">
                 {files.map((file) => (
                   <div

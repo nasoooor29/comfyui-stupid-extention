@@ -21,6 +21,24 @@ const router = {
     })
     .output(z.object({ message: z.string() })),
   latest: {
+    openDir: os
+      .route({
+        method: "GET",
+        path: "/stupid/open_dir/{dir_path}",
+        inputStructure: "detailed",
+      })
+      .input(
+        z.object({
+          params: z.object({
+            dir_path: z.string(),
+          }),
+        }),
+      )
+      .output(
+        z.object({
+          message: z.string(),
+        }),
+      ),
     get: os
       .route({
         method: "GET",
@@ -42,6 +60,12 @@ const router = {
       ),
   },
   wildCards: {
+    openFolder: os
+      .route({
+        method: "GET",
+        path: "/stupid/open_wildcard_folder",
+      })
+      .output(z.object({ message: z.string() })),
     get: os
       .route({
         method: "GET",

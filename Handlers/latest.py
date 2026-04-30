@@ -2,6 +2,8 @@ from glob import glob
 import os
 from pathlib import Path
 
+from numpy import full
+
 from ..utils.logger import logger
 from ..utils import routes
 from aiohttp import web
@@ -65,6 +67,33 @@ def find_latest_images_fast(base_path: Path, amount: int) -> list[str]:
     # Sort by modification time and return the latest N
     image_files.sort(key=lambda x: x[1], reverse=True)
     return [path for path, _ in image_files[:amount]]
+
+
+@routes.get("/stupid/open_dir/{dir_path:.*}")
+async def open_dir(request):
+    output_dir = folder_paths.get_output_directory()
+    if not os.path.exists(output_dir) or not os.path.isdir(output_dir):
+        return web.json_response({"error": "Output directory not found"}, status=404)
+    dir_path = request.match_info["dir_path"]
+    full_path = os.path.join(output_dir, dir_path)
+    if not os.path.exists(full_path) or not os.path.isdir(full_path):
+        return web.json_response({"error": "Directory not found"}, status=404)
+
+    try:
+        if os.name == "nt":  # Windows
+            os.startfile(full_path)
+        elif os.name == "posix":  # macOS or Linux
+            if sys.platform == "darwin":  # macOS
+                subprocess.run(["open", full_path])
+            else:  # Linux
+                subprocess.run(["xdg-open", full_path])
+        else:
+            return web.json_response({"error": "Unsupported OS"}, status=400)
+
+        return web.json_response({"message": "Directory opened successfully"})
+    except Exception as e:
+        logger.error(f"Error opening directory: {str(e)}")
+        return web.json_response({"error": "Failed to open directory"}, status=500)
 
 
 @routes.get("/stupid/img/{img_path:.*}")

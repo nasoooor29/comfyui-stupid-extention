@@ -19,7 +19,6 @@ class CsvRow:
     url: str
 
 
-
 @ComfyNode(names=["Lora To Path PPP", "LoraToPathPPP"], category=CATEGORIES.LORAS)
 class LoraToPathPP:
     csv_content = []
@@ -121,10 +120,12 @@ class LoraToPathPP:
 
     CATEGORY = "MyCustomNodes"
 
-    def resolve_keywords(self, path: str, pre_prompt: str, after_prompt: str, tags: list = []):
+    def resolve_keywords(
+        self, path: str, pre_prompt: str, after_prompt: str, tags: list = []
+    ):
         """
         Docstring for resolve_keywords
-        
+
         :param path: the original path
         :type path: str
         :param pre_prompt: Description
@@ -134,27 +135,29 @@ class LoraToPathPP:
         """
         if not path:
             return path
-        
-        # 4 modes 
+
+        # 4 modes
         # normal mode: just resolve the date time unix
         # hash mode: resolve the hash
         # csv mode: resolved by the csv keyword
         # lora mode: resolved by the lora keyword
 
         from datetime import datetime
+
         now = datetime.now()
         keywords = {
             "%date%": now.strftime("%Y-%m-%d"),
             "%time%": now.strftime("%H-%M-%S"),
             "%unix%": str(int(time.time())),
-            "%hash%": hashlib.sha256(pre_prompt.encode("utf-8")).hexdigest() if pre_prompt else str(int(time.time())),
+            "%hash%": (
+                hashlib.sha256(pre_prompt.encode("utf-8")).hexdigest()
+                if pre_prompt
+                else str(int(time.time()))
+            ),
         }
         for keyword, value in keywords.items():
-            # if %hash% is on  flip the mode to hash
-            if keyword == "%hash%":
-                mode = "hash"
             path = path.replace(keyword, value)
-        
+
         # resolve the csv keywords
         for tag in tags:
             chara = self.findCharaFromCSVBinarySearch(
@@ -166,7 +169,7 @@ class LoraToPathPP:
                 path = path.replace("%trigger%", chara.trigger)
                 path = path.replace("%core_tags%", chara.core_tags)
                 break  # Only replace with the first matching character
-        
+
         # resolve the lora keywords
         for lora in after_prompt.split(">"):
             loraArr = lora.split(">")[0].split(":")
@@ -193,7 +196,7 @@ class LoraToPathPP:
     ):
 
         # Process the special keywords in the prefixes and suffixes
-        isHashMode:bool = kwargs.get("isHashMode", False)
+        isHashMode: bool = kwargs.get("isHashMode", False)
         before_fillprompt: str = kwargs.get("before_fillprompt", "")
         after_fill_prompt: str = kwargs.get("after_fill_prompt", "")
         hash_path: str = kwargs.get("hash_path", "")
@@ -202,25 +205,80 @@ class LoraToPathPP:
         keywords_on_lora: str = kwargs.get("keywords_on_lora", "chara,style,concept")
         defaultPath: str = kwargs.get("defaultPath", "random/Comfyui")
 
-        tags = [i.strip() for i in ",".join(after_fill_prompt.split("\n")).split(",") if i.strip()]
+        tags = [
+            i.strip()
+            for i in ",".join(after_fill_prompt.split("\n")).split(",")
+            if i.strip()
+        ]
 
-        final_path = defaultPath
         if isHashMode:
             try:
-                final_path = self.resolve_keywords(hash_path, before_fillprompt, after_fill_prompt)
+                hash_template = hash_path if hash_path else "%hash%"
+                hash_result = self.resolve_keywords(
+                    hash_template,
+                    before_fillprompt,
+                    after_fill_prompt,
+                    tags,
+                )
+                return (self.cleanPath(hash_result),)
+            except Exception as e:
+                logger.error(e)
+                fallback = self.resolve_keywords(
+                    defaultPath, before_fillprompt, after_fill_prompt, tags
+                )
+                return (self.cleanPath(fallback),)
 
-            except Exception as e:
-                logger.error(e)
-        if "%chara%" in csv_path or "%copyright%" in csv_path or "%trigger%" in csv_path or "%core_tags%" in csv_path:
+        for tag in tags:
+            normalized_tag = tag.replace(" ", "_").replace("\\", "").lower()
+            chara = self.findCharaFromCSVBinarySearch(normalized_tag)
+            if not chara:
+                continue
+
             try:
-                final_path = self.resolve_keywords(csv_path, before_fillprompt, after_fill_prompt, tags)
+                csv_template = csv_path if csv_path else "random/chara/%chara%"
+                csv_result = self.resolve_keywords(
+                    csv_template,
+                    before_fillprompt,
+                    after_fill_prompt,
+                    [tag],
+                )
+                return (self.cleanPath(csv_result),)
             except Exception as e:
                 logger.error(e)
-        
-        if "%lora%" in normal_path:
-            try:
-                final_path = self.resolve_keywords(normal_path, before_fillprompt, after_fill_prompt, tags)
-            except Exception as e:
-                logger.error(e)
-        
-        return (self.cleanPath(final_path),)
+                fallback = self.resolve_keywords(
+                    defaultPath, before_fillprompt, after_fill_prompt, tags
+                )
+                return (self.cleanPath(fallback),)
+
+        try:
+            for lora in after_fill_prompt.split(">"):
+                loraArr = lora.split(">")[0].split(":")
+                if len(loraArr) > 2:
+                    loraName = loraArr[1].rsplit(".", 1)[0]
+                    keywords = [
+                        k.strip().lower()
+                        for k in keywords_on_lora.split(",")
+                        if k.strip()
+                    ]
+                    for keyword in keywords:
+                        if keyword in loraName.lower():
+                            normal_template = normal_path if normal_path else "%lora%"
+                            normal_result = self.resolve_keywords(
+                                normal_template,
+                                before_fillprompt,
+                                after_fill_prompt,
+                                tags,
+                            )
+                            normal_result = normal_result.replace("%lora%", loraName)
+                            return (self.cleanPath(normal_result),)
+        except Exception as e:
+            logger.error(e)
+            fallback = self.resolve_keywords(
+                defaultPath, before_fillprompt, after_fill_prompt, tags
+            )
+            return (self.cleanPath(fallback),)
+
+        fallback = self.resolve_keywords(
+            defaultPath, before_fillprompt, after_fill_prompt, tags
+        )
+        return (self.cleanPath(fallback),)

@@ -17,6 +17,7 @@ class GetCharaClass:
     # <lora:filename:weight:weight> or <lora:filename:weight> then tag1,tag2,tag3
     # lora_activation_word is the tag1
     def get_all_loras():
+        EXECLUDED_KEYWORDS = ["danny"]
         WILDCARD_PATH = os.path.join(
             folder_paths.get_user_directory(), "wildcards", "chara"
         )

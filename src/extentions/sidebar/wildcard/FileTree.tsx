@@ -1,7 +1,7 @@
 import React from "react";
 import { Button, Spin, Tree, Typography } from "antd";
 import { ReloadOutlined } from "@ant-design/icons";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { orpc } from "router";
 import { convertPathsToTreeData } from "./utils.js";
 
@@ -14,12 +14,13 @@ interface FileTreeProps {
 
 export function FileTree({ selectedKey, onSelect }: FileTreeProps) {
   const wildcards = useQuery(orpc.wildCards.get.queryOptions());
+  const openFolder = useMutation(orpc.wildCards.openFolder.mutationOptions());
   const treeData = convertPathsToTreeData(wildcards.data || []);
 
   return (
     <>
       {/* Header */}
-      <div className="flex-shrink-0 mb-3">
+      <div className="flex-shrink-0 mb-3 items-center gap-4">
         <Title level={4} className="!mb-2">
           Wildcard Manager
         </Title>
@@ -27,9 +28,18 @@ export function FileTree({ selectedKey, onSelect }: FileTreeProps) {
           size="small"
           icon={<ReloadOutlined />}
           onClick={() => wildcards.refetch()}
-          block
+          className="flex-1"
         >
           Refresh List
+        </Button>
+
+        <Button
+          size="small"
+          icon={<ReloadOutlined />}
+          onClick={() => openFolder.mutate({})}
+          className="flex-1 mt-2"
+        >
+          Open Wildcard Folder
         </Button>
       </div>
 

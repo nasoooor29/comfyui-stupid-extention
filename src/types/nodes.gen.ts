@@ -44,6 +44,16 @@ export const NODE_CLASS_MAPPINGS = {
         category: "stupid/Loras",
         displayName: "(stupid): Lora To Path PP",
     },
+    "loraToPathPpp": {
+        id: "Lora To Path PPP",
+        category: "stupid/Loras",
+        displayName: "(stupid): Lora To Path PPP",
+    },
+    "loratopathppp": {
+        id: "LoraToPathPPP",
+        category: "stupid/Loras",
+        displayName: "(stupid): Lora To Path PPP",
+    },
     "maskAdd": {
         id: "Mask Add",
         category: "stupid/Mask",
