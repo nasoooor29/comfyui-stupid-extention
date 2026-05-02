@@ -80,6 +80,10 @@ class CutByMask:
     RETURN_TYPES = ("IMAGE",)
     FUNCTION = "cut"
 
+    def IS_CHANGED(cls, **kwargs):
+        # always return unix time
+        return int(torch.time.time())
+
     def cut(
         self,
         image,
