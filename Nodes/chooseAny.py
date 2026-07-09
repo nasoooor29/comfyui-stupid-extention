@@ -63,7 +63,7 @@ class ChooseAny:
         vals = [val_1, val_2, val_3, val_4, val_5, val_6, val_7, val_8, val_9]
         vals = self.pre_process_tensor_values(vals)
         logger.log(
-            "ChooseAny input values:", [v is not None for v in vals]
+            "ChooseAny input values:", [type(v) for v in vals]
         )  # the value with not none shows as true
         # if all none raise error
         if all(v is None for v in vals):

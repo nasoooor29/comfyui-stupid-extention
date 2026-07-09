@@ -272,7 +272,7 @@ class LoraToPathPP:
                             normal_result = normal_result.replace("%lora%", loraName)
                             return (self.cleanPath(normal_result),)
         except Exception as e:
-            logger.error(e)
+            logger.error("using fallback because: " + str(e))
             fallback = self.resolve_keywords(
                 defaultPath, before_fillprompt, after_fill_prompt, tags
             )
