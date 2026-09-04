@@ -1,4 +1,9 @@
 export const NODE_CLASS_MAPPINGS = {
+    "addMetadata": {
+        id: "Add Metadata",
+        category: "stupid/Utils",
+        displayName: "(stupid): Add Metadata",
+    },
     "chooseAny": {
         id: "Choose Any",
         category: "stupid/Utils",
@@ -23,6 +28,21 @@ export const NODE_CLASS_MAPPINGS = {
         id: "Img Data Puller",
         category: "stupid/Image",
         displayName: "(stupid): Img Data Puller",
+    },
+    "loadImage": {
+        id: "Load Image",
+        category: "stupid/Utils",
+        displayName: "(stupid): Load Image",
+    },
+    "superParamsToData": {
+        id: "Super Params To Data",
+        category: "stupid/Utils",
+        displayName: "(stupid): Super Params To Data",
+    },
+    "customSaveImage": {
+        id: "Custom Save Image",
+        category: "stupid/Utils",
+        displayName: "(stupid): Custom Save Image",
     },
     "loraToPath": {
         id: "Lora To Path",
