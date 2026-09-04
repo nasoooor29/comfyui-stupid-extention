@@ -84,6 +84,11 @@ export const NODE_CLASS_MAPPINGS = {
         category: "stupid/Utils",
         displayName: "(stupid): Prompt To Hash",
     },
+    "promptCleaner": {
+        id: "Prompt cleaner",
+        category: "stupid/Utils",
+        displayName: "(stupid): Prompt cleaner",
+    },
     "readTextFile": {
         id: "Read Text File",
         category: "stupid/Text",
