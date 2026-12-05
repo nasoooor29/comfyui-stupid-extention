@@ -45,8 +45,8 @@ class AddMetadataNode:
         return Image.fromarray((img.numpy() * 255).astype("uint8"))
 
     def run(self, img: torch.Tensor, extra_pnginfo: dict | None = None):
-        print("Add Metadata Node: run() called with img:", img)
-        print("img type:", type(img))
+        # print("Add Metadata Node: run() called with img:", img)
+        # print("img type:", type(img))
         if isinstance(img, torch.Tensor):
             pil_img = self._tensor_to_pil(img)
         else:

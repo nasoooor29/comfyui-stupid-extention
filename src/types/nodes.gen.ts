@@ -134,6 +134,11 @@ export const NODE_CLASS_MAPPINGS = {
         category: "stupid/Utils",
         displayName: "(stupid): Temp Wildcard",
     },
+    "stupidWildcardProcessor": {
+        id: "Stupid Wildcard Processor",
+        category: "stupid/Wildcard",
+        displayName: "(stupid): Wildcard Processor",
+    },
     "wildcardThing": {
         id: "Wildcard Thing",
         category: "stupid/Wildcard",
